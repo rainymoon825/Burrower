@@ -1,9 +1,12 @@
 package model;
 
+import model.GameObject.Ore;
+
 public class PickAxe {
 
     int durability;
 
+    // EFFECTS: Create a pickaxe with zero durability
     public PickAxe(){
         durability = 0;
     }
@@ -11,7 +14,9 @@ public class PickAxe {
     public int getDurability() {
         return durability;
     }
-
+    
+    // MODIFIES: this
+    // EFFECTS: Increase durability depending on type of ore
     public void obtainOre(Ore ore){
         if (ore.getType() == Ore.Type.Copper){
             durability += 1;

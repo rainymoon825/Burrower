@@ -13,5 +13,4 @@
 - As a user, I want to add items to my inventory
 - As a user, I want to see the amount of health I have left
 - As a user, I want to be able to see the list of items I have in my inventory
-- As a user, I want to be able to see the list of quests I have completed
 - As a user, I want to be able to see the list of achievements I have completed

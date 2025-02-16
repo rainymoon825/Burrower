@@ -1,12 +1,13 @@
-package model;
+package model.GameObject;
 
-public class Ore {
+public class Ore extends GameObject{
     
     public enum Type {Copper, Iron, Steel};
 
     private Type type;
 
-    // Constructor that accepts the Type enum
+    // REQUIRES: type is one of copper, iron, steel
+    // EFFECTS: creates an ore of the specified type
     public Ore(Type type) {
         this.type = type;
     }
