@@ -11,8 +11,6 @@ import model.GameObject.Player;
 import model.Items.Gloves;
 import model.Items.Sword;
 
-
-
 public class TestPlayer {
     
 
@@ -37,18 +35,30 @@ public class TestPlayer {
     }
 
     @Test
-    void testDoesHaveGloves(){
+    void testContainsItem(){
+        assertFalse(testPlayer.containsItem(new Gloves()));
+        assertFalse(testPlayer.containsItem(new Sword()));
+
+        testPlayer.getItems().add(new Gloves());
+        assertTrue(testPlayer.containsItem(new Gloves()));
+
+        testPlayer.getItems().add(new Sword());
+        assertTrue(testPlayer.containsItem(new Sword()));
+    }
+
+    @Test
+    void testHaveGloves(){
         assertFalse(testPlayer.getIsThrowStraight());
         testPlayer.getItems().add(new Gloves());
-        testPlayer.doesHaveGloves();
+        testPlayer.haveGloves();
         assertTrue(testPlayer.getIsThrowStraight());
     }
 
     @Test
-    void testDoesHaveSword(){
-        assertEquals(5, testPlayer.getAttack());
+    void testHaveSword(){
+        assertEquals(10, testPlayer.getAttack());
         testPlayer.getItems().add(new Sword());
-        testPlayer.doesHaveSword();
+        testPlayer.haveSword();
         assertEquals(25, testPlayer.getAttack());
     }
 
@@ -71,20 +81,15 @@ public class TestPlayer {
     @Test
     void testTakeDamage(){
         assertEquals(10, testPlayer.getHealth());
-        testPlayer.takeDamage(7);
-        assertEquals(3, testPlayer.getHealth());
-        testPlayer.takeDamage(7);
-        assertEquals(0, testPlayer.getHealth());
+        assertEquals(3, testPlayer.takeDamage(7));
+        assertEquals(0,  testPlayer.takeDamage(7));
     }
 
     @Test
     void testHeal(){
         assertEquals(10, testPlayer.getHealth());
-        testPlayer.heal(5);
-        assertEquals(15, testPlayer.getHealth());
-        testPlayer.takeDamage(18);
-        assertEquals(0, testPlayer.getHealth());
-        testPlayer.heal(100);
-        assertEquals(0, testPlayer.getHealth());
+        assertEquals(15, testPlayer.heal(5));
+        assertEquals(0, testPlayer.takeDamage(18));
+        assertEquals(0, testPlayer.heal(100));
     }
 }

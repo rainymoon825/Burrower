@@ -1,6 +1,7 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -31,6 +32,7 @@ public class TestGame {
             testGame.nextLevel();
         }
 
+        assertEquals (10, testGame.getLevel());
         assertFalse(testGame.lastLevel());
         testGame.nextLevel();
         assertTrue(testGame.lastLevel());
@@ -47,10 +49,12 @@ public class TestGame {
 
     @Test
     void testBeatTutorial(){
+        assertEquals("You beat the tutorial!", testBeatTutorial.getName());
         assertFalse(testGame.getIsBeatTutorial());
         testGame.beatTutorial();
         assertTrue(testGame.getIsBeatTutorial());
         assertTrue(testGame.containsAchievement(testBeatTutorial));
+
     }
 
 
