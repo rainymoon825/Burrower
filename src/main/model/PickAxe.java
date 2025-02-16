@@ -29,5 +29,11 @@ public class PickAxe {
         }
     }
 
-
+    // MODIFIES: This
+    // EFFECTS: Reduce durability by 1. If durability is already zero, stay at zero
+    public void usePickAxe(){
+        if (durability != 0){
+            durability--;
+        }
+    }
 }

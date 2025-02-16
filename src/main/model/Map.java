@@ -37,6 +37,7 @@ public class Map {
     }
 
     // EFFECTS: generate one of three vertical map lengths
+    // Reference: https://www.w3schools.com/java/java_howto_random_number.asp
     public int randomizeMapSizeY(){
         int rn = (int) (Math.random() * 3);
         

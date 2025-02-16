@@ -5,11 +5,11 @@ public abstract class GameObject {
     protected int posX;
     protected int posY;
 
-    protected int getPosX() {
+    public int getPosX() {
         return posX;
     }
 
-    protected int getPosY() {
+    public int getPosY() {
         return posY;
     }
 }

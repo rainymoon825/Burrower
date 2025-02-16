@@ -1,8 +1,8 @@
 package model.Items;
 
-public class Gloves implements Item {
+public class Gloves extends Item {
     
-    public Gloves(){
 
+    public Gloves(){
     }
 }

@@ -8,14 +8,16 @@ public class Spider extends Enemy{
         posY = y;
     }
 
+    // REQUIRES: strength is either high or low
     // MODIFIES: This
-    // EFFECTS: Move up by 5. If spider is too close to top, only jump to ceiling level
-    public void jump(){
-        if (posY >=5) {
-            posY -= 5;
+    // EFFECTS: Move up by 5.
+    
+    public void jump(String strength){
+        if (strength == "high"){
+            posY -= 10;
         }
-        else {
-            posY = 0;
+        else if (strength == "low"){
+            posY -= 5;
         }
     }
 }

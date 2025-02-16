@@ -4,7 +4,7 @@ public class Ore extends GameObject{
     
     public enum Type {Copper, Iron, Steel};
 
-    private Type type;
+    public Type type;
 
     // REQUIRES: type is one of copper, iron, steel
     // EFFECTS: creates an ore of the specified type

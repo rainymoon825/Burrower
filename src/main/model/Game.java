@@ -3,37 +3,83 @@ package model;
 import java.util.ArrayList;
 
 import model.Achievements.Achievement;
+import model.Achievements.BeatTutorial;
 import model.GameObject.Player;
 
 public class Game {
     
     private ArrayList<Achievement> achievements;
     private boolean isOver;
+    private boolean gameCompleted;
     private Player player;
     private int level;
+    private int lastLevel;
+    private boolean isBeatTutorial;
+    private BeatTutorial beatTutorial;
 
-    Game(){
+    public Game(Player player){
         achievements = new ArrayList<>();
         isOver = false;
+        gameCompleted = false;
         level = 1;
-    }
-
-    public ArrayList<Achievement> getAchievements() {
-        return achievements;
-    }
-
-    public boolean getIsOver(){
-        return isOver;
+        lastLevel = 10;
+        isBeatTutorial = false;
+        beatTutorial = new BeatTutorial();
+        this.player = player;
     }
 
     public int getLevel() {
         return level;
     }
-    
-    // EFFECTS: ends game
-    public void gameOver(){
-        if (player.getHealth() <= 0){
+
+    public boolean getIsBeatTutorial(){
+        return isBeatTutorial;
+    }
+
+    // MODIFIES: This
+    // EFFECTS: Goes to next level
+    public void nextLevel() {
+        level++;
+    }
+
+    // MODIFIES: This
+    // EFFECTS: Ends game if last level is completed.
+    public boolean lastLevel(){
+        if (level > lastLevel){
+            gameCompleted = true;
+        }
+
+        return gameCompleted;
+    }
+
+    // MODIFIES: This
+    // EFFECTS: if player health is less than or equal to zero, end game. Return whether game is over.
+    public boolean isGameOver(){
+        if (player.getHealth() == 0){
             isOver = true;
         }
+        return isOver;
     }
+
+    // MODIFIES: This
+    // EFFECTS: Beat tutorial
+    public void beatTutorial(){
+        isBeatTutorial = true;
+        achievements.add(beatTutorial);
+    }
+
+    // MODIFEIS: This
+    // EFFECTS: returns whether the given achievement is completed
+    public boolean containsAchievement(Achievement subAchievement){
+
+        boolean containsAchivement = false;
+
+        for (Achievement achievement: achievements){
+            if (achievement.getClass() == subAchievement.getClass()){
+                containsAchivement = true;
+            }
+        }
+        return containsAchivement;
+    }
+
 }

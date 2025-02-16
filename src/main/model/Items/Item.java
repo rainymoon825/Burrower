@@ -1,4 +1,4 @@
 package model.Items;
 
-public interface Item {
+public abstract class Item {
 } 
