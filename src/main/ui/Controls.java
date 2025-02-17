@@ -71,8 +71,7 @@ public class Controls {
                 // Obtain item / pick something up (coming)
                 for (Item item: game.getItems()) {
                     if (player.obtainItem(item)) {
-                        player.obtainItem(item);
-                        System.out.println("You obtained items!");
+                        System.out.println("You obtained item(s)!");
                     }
                 }
             } else if (input.equals("q")) {

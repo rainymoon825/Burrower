@@ -18,9 +18,9 @@ I enjoy playing platformer games and thought creating one would be interesting. 
 - As a user, I want to move left and right
 - As a user, I want to jump
 - As a user, I want to complete the tutorial
-- As a user, I want to excavate blocks using a pickaxe
-- As a user, I want to attack enemies
-- As a user, I want to remove groups of blocks using a bomb
+- As a user, I want to have a pickaxe
+- As a user, I want to attack
+- As a user, I want to throw bombs
 - As a user, I want to be able to add the durability or the number of bombs to my inventory
 - As a user, I want to add items to my inventory
 - As a user, I want to always be able to see the amount of health I have left
