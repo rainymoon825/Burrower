@@ -4,7 +4,7 @@ package model.gameobject.items;
 public class Gloves extends Item {
 
 
-    public Gloves(int x, int y){
+    public Gloves(int x, int y) {
         name = "Gloves";
         posX = x;
         posY = y;

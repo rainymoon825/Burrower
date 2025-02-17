@@ -16,89 +16,71 @@ public class Controls {
     Game game;
     Player player;
 
-    public Controls(Player player){
+    public Controls(Player player) {
         this.player = player;
         this.scan = new Scanner(System.in);
         this.game = new Game(player);
         startGame();
     }
 
-    public void startGame(){
+    @SuppressWarnings("methodlength")
+    public void startGame() {
 
-        while(true){
+        while (true) {
             String input;
 
             input = scan.nextLine();
-
-            // Move left
-            if (input.equals("a")){
+            
+            if (input.equals("a")) {
+                // Move left
                 player.run(-5);
                 System.out.println("X = " + player.getPosX());
-            }
-            // Move right
-            else if (input.equals("d")){
+            } else if (input.equals("d")) {
+                // Move right
                 player.run(5);
                 System.out.println("X = " + player.getPosX());
-            }
-            // Jump
-            else if (input.equals("w")){
+            } else if (input.equals("w")) {
+                // Jump
                 player.jump(5);
                 System.out.println("Y = " + player.getPosY());
-            }
-
-            // Open inventory
-            else if (input.equals("i")){
+            } else if (input.equals("i")) {
+                // Open inventory
                 System.out.println("Opened inventory, List of items you own:");
 
                 for (Item item : player.getItems()) {
                     System.out.println(item.getName());
                 }
-            }
-
-            // See list of achivements
-            else if (input.equals("o")){
+            } else if (input.equals("o")) {
+                // See list of achivements
                 System.out.println("List of achievements you completed:");
 
                 for (Achievement achievement: game.getAchievements()) {
                     System.out.println(achievement.getName());
                 }
-            }
-
-            // Throw bomb
-            else if (input.equals("j")){
+            } else if (input.equals("j")) {
+                // Throw bomb
                 player.throwBomb();
                 System.out.println("Threw bomb!");
-            }
-
-            // Excavate
-            else if (input.equals("b")){
+            } else if (input.equals("b")) {
+                // Excavate
                 System.out.println("You excavated a block");
-            }
-
-            // Attack
-            else if (input.equals("n")){
+            } else if (input.equals("n")) {
+                // Attack
                 System.out.println("You attacked");
-            }
-
-            // Obtain item / pick something up (coming)
-            else if (input.equals("m")){
-
-                for (Item item: game.getItems()){
-                    if (player.obtainItem(item)){
+            } else if (input.equals("m")) {
+                // Obtain item / pick something up (coming)
+                for (Item item: game.getItems()) {
+                    if (player.obtainItem(item)) {
                         player.obtainItem(item);
                         System.out.println("You obtained items!");
                     }
                 }
-            }
-
-            // Quit the game
-            else if (input.equals("q")){
+            } else if (input.equals("q")) {
+                // Quit the game
                 System.out.println("Bye!");
                 break;
             }
-
-            System.out.println("Player Health = " + player.getHealth());
-            
+            System.out.println("Player Health = " + player.getHealth()); 
         }
         scan.close();
     }

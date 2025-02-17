@@ -15,11 +15,11 @@ public class TestSpider {
 
     @BeforeEach
     void runBefore() {
-       testSpider = new Spider(0, 0);
+        testSpider = new Spider(0, 0);
     }
 
     @Test
-    void testJump(){
+    void testJump() {
         assertEquals(0, testSpider.getPosY());
         testSpider.jump("low");
         assertEquals(-5, testSpider.getPosY());
@@ -33,7 +33,7 @@ public class TestSpider {
     }
 
     @Test
-    void testTakeDamage(){
+    void testTakeDamage() {
         assertEquals(3, testSpider.getHealth());
         assertEquals(1, testSpider.takeDamage(2));
         assertEquals(0,  testSpider.takeDamage(7));

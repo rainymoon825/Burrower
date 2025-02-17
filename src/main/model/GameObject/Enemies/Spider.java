@@ -20,8 +20,7 @@ public class Spider extends Enemy {
     public void jump(String strength) {
         if (strength.equals("high")) {
             posY -= 10;
-        }
-        else if (strength.equals("low")) {
+        } else if (strength.equals("low")) {
             posY -= 5;
         }
     }

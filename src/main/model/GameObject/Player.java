@@ -41,7 +41,7 @@ public class Player extends GameObject {
         return numBomb;
     }
 
-    public int getAttack(){
+    public int getAttack() {
         return attack;
     }
 
@@ -49,24 +49,24 @@ public class Player extends GameObject {
         return items;
     }
 
-    public boolean getIsThrowStraight(){
+    public boolean getIsThrowStraight() {
         return isThrowStraight;
     }
 
     // MODIFIES: This
     // EFFECTS: Increase number of bombs by 2
-    public void obtainBombbox(){
+    public void obtainBombbox() {
         numBomb += 2;
     }
 
     // MODIFIES: This
     // EFFECTS: Return whether if player has item.
-    public boolean containsItem(Item subItem){
+    public boolean containsItem(Item subItem) {
 
         boolean containsItem = false;
 
-        for (Item item: items){
-            if (item.getClass() == subItem.getClass()){
+        for (Item item: items) {
+            if (item.getClass() == subItem.getClass()) {
                 containsItem = true;
             }
         }
@@ -75,50 +75,49 @@ public class Player extends GameObject {
 
     // MODIFIES: This
     // EFFECTS: If player has gloves, set isThrowStraight to true.
-    public void haveGloves(){
-        if (containsItem(new Gloves(0, 0))){
+    public void haveGloves() {
+        if (containsItem(new Gloves(0, 0))) {
             isThrowStraight = true;
         }
     }
 
     // MODIFIES: This
     // EFFECTS: Checks if player has sword. If they do, set attack to 25.
-    public void haveSword(){
-        if (containsItem(new Sword(0, 0))){
+    public void haveSword() {
+        if (containsItem(new Sword(0, 0))) {
             attack = 25;
         }
     }
 
     // MODIFIES: This
     // EFFECTS: Decrease number of bombs by 1. If there's no bombs, numBomb does not decrease.
-    public void throwBomb(){
-        if (numBomb !=0){
+    public void throwBomb() {
+        if (numBomb != 0) {
             numBomb -= 1;
         }
     }
 
     // MODIFIES: This
     // EFFECTS: Decrease player's y position by jumpheight
-    public void jump(int jumpHeight){
+    public void jump(int jumpHeight) {
         posY -= jumpHeight;
     }
 
     // MODIFIES: This
     // EFFECTS: Move player's x position by moveDistance
-    public void run(int moveDistance){
+    public void run(int moveDistance) {
         posX += moveDistance;
     }
 
     // REQUIRES: health > 0
     // MODIFIES: This
-    // EFFECTS: Deduct damage from current health; if health goes below zero, set health to zero. Return health after taking damage.
-    public int takeDamage(int damage){
+    // EFFECTS: Deduct damage from current health; if health goes below zero, set health to zero. 
+    // Return health after taking damage.
+    public int takeDamage(int damage) {
 
-        if (health - damage <= 0){
+        if (health - damage <= 0) {
             health = 0;
-        }
-
-        else {
+        } else {
             health -= damage;
         }
 
@@ -128,8 +127,8 @@ public class Player extends GameObject {
     // REQUIRES: health > 0
     // MODIFIES: This
     // EFFECTS: Add healAmount to current health. Return health after heal.
-    public int heal(int healAmount){
-        if (health != 0){
+    public int heal(int healAmount) {
+        if (health != 0) {
             health += healAmount;
         }
 
@@ -137,10 +136,11 @@ public class Player extends GameObject {
     }
 
     // MODIFIES: This
-    // EFFECTS: Return whether player is able to obtain the item. Only able to when x,y distance are both less than 5 from item
+    // EFFECTS: Return whether player is able to obtain the item. 
+    // Only able to when x,y distance are both less than 5 from item.
     // Adds item to list of player's items
-    public boolean obtainItem(Item item){
-        if (Math.abs(posX - item.getPosX()) < 5 && Math.abs(posY - item.getPosY()) < 5 && !containsItem(item)){
+    public boolean obtainItem(Item item) {
+        if (Math.abs(posX - item.getPosX()) < 5 && Math.abs(posY - item.getPosY()) < 5 && !containsItem(item)) {
 
             items.add(item);
             return true;

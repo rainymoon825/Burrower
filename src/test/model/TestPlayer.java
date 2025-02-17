@@ -18,11 +18,11 @@ public class TestPlayer {
 
     @BeforeEach
     void runBefore() {
-       testPlayer = new Player(0, 7);
+        testPlayer = new Player(0, 7);
     }
 
     @Test
-    void testObtainBombBoxAndThrowBomb(){
+    void testObtainBombBoxAndThrowBomb() {
         assertEquals(2, testPlayer.getNumBomb());
         testPlayer.obtainBombbox();
         assertEquals(4, testPlayer.getNumBomb());
@@ -39,7 +39,7 @@ public class TestPlayer {
     }
 
     @Test
-    void testContainsItem(){
+    void testContainsItem() {
         assertFalse(testPlayer.containsItem(new Gloves(0,0)));
         assertFalse(testPlayer.containsItem(new Sword(0,00)));
 
@@ -51,7 +51,7 @@ public class TestPlayer {
     }
 
     @Test
-    void testHaveGloves(){
+    void testHaveGloves() {
         assertFalse(testPlayer.getIsThrowStraight());
         testPlayer.getItems().add(new Gloves(0,0));
         testPlayer.haveGloves();
@@ -59,7 +59,7 @@ public class TestPlayer {
     }
 
     @Test
-    void testHaveSword(){
+    void testHaveSword() {
         assertEquals(10, testPlayer.getAttack());
         testPlayer.getItems().add(new Sword(0,0));
         testPlayer.haveSword();
@@ -67,7 +67,7 @@ public class TestPlayer {
     }
 
     @Test
-    void testJump(){
+    void testJump() {
         assertEquals(7, testPlayer.getPosY());
         testPlayer.jump(5);
         assertEquals(2, testPlayer.getPosY());
@@ -76,21 +76,21 @@ public class TestPlayer {
     }
 
     @Test
-    void testRun(){
+    void testRun() {
         assertEquals(0, testPlayer.getPosX());
         testPlayer.run(10);
         assertEquals(10, testPlayer.getPosX());
     }
 
     @Test
-    void testTakeDamage(){
+    void testTakeDamage() {
         assertEquals(10, testPlayer.getHealth());
         assertEquals(3, testPlayer.takeDamage(7));
         assertEquals(0,  testPlayer.takeDamage(7));
     }
 
     @Test
-    void testHeal(){
+    void testHeal() {
         assertEquals(10, testPlayer.getHealth());
         assertEquals(15, testPlayer.heal(5));
         assertEquals(0, testPlayer.takeDamage(18));
@@ -98,7 +98,7 @@ public class TestPlayer {
     }
 
     @Test
-    void testItemGetName(){
+    void testItemGetName() {
         testPlayer.getItems().add(new Gloves(0,0));
         testPlayer.getItems().add(new Sword(0,0));
         assertEquals("Gloves", testPlayer.getItems().get(0).getName());
@@ -106,7 +106,7 @@ public class TestPlayer {
     }
 
     @Test 
-    void testObtainItem(){
+    void testObtainItem() {
         assertFalse(testPlayer.containsItem(new Gloves(0,0)));
         assertFalse(testPlayer.obtainItem(new Gloves(0,0)));
         assertFalse(testPlayer.obtainItem(new Sword(-10,0)));

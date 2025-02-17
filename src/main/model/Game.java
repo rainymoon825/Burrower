@@ -86,7 +86,7 @@ public class Game {
 
         boolean containsAchivement = false;
 
-        for (Achievement achievement: achievements){
+        for (Achievement achievement: achievements) {
             if (achievement.getClass() == subAchievement.getClass()) {
                 containsAchivement = true;
             }

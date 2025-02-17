@@ -14,11 +14,11 @@ public class TestPickAxe {
 
     @BeforeEach
     void runBefore() {
-       testPickAxe = new PickAxe();
+        testPickAxe = new PickAxe();
     }
 
     @Test
-    void testObtainOre(){
+    void testObtainOre() {
         assertEquals(0, testPickAxe.getDurability());
         testPickAxe.obtainOre(new Ore(Ore.Type.Copper));
         assertEquals(1, testPickAxe.getDurability());
@@ -29,7 +29,7 @@ public class TestPickAxe {
     }
 
     @Test
-    void testUsePickAxe(){
+    void testUsePickAxe() {
         assertEquals(0, testPickAxe.getDurability());
         testPickAxe.obtainOre(new Ore(Ore.Type.Iron));
         assertEquals(3, testPickAxe.getDurability());

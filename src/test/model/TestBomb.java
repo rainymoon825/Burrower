@@ -14,12 +14,12 @@ public class TestBomb {
 
     @BeforeEach
     void runBefore() {
-       testBomb = new Bomb();
+        testBomb = new Bomb();
     }
 
     // https://www.baeldung.com/java-timer-and-timertask
     @Test
-    void testStartTimer() throws InterruptedException{
+    void testStartTimer() throws InterruptedException {
         testBomb.startTimer();
 
         Thread.sleep(4100);

@@ -7,7 +7,7 @@ public abstract class Item extends GameObject {
 
     protected String name;
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 } 

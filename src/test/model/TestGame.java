@@ -29,7 +29,7 @@ public class TestGame {
     }
 
     @Test
-    void testGetAchievements(){
+    void testGetAchievements() {
         assertEquals(0, testGame.getAchievements().size());
         testGame.beatTutorial();
         assertEquals(1, testGame.getAchievements().size());
@@ -37,7 +37,7 @@ public class TestGame {
     }
 
     @Test
-    void testGetItems(){
+    void testGetItems() {
 
         testGloves = new Gloves(0, 0);
         testSword = new Sword(0, 0);
@@ -51,14 +51,14 @@ public class TestGame {
     }
 
     @Test
-    void testLastLevel(){
+    void testLastLevel() {
         assertFalse(testGame.lastLevel());
 
         for (int i = 0; i < 9; i++) {
             testGame.nextLevel();
         }
 
-        assertEquals (10, testGame.getLevel());
+        assertEquals(10, testGame.getLevel());
         assertFalse(testGame.lastLevel());
         testGame.nextLevel();
         assertTrue(testGame.lastLevel());
@@ -74,7 +74,7 @@ public class TestGame {
     }
 
     @Test
-    void testBeatTutorial(){
+    void testBeatTutorial() {
         assertEquals("You beat the tutorial!", testBeatTutorial.getName());
         assertFalse(testGame.getIsBeatTutorial());
         testGame.beatTutorial();
