@@ -7,9 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.GameObject.Player;
-import model.Items.Gloves;
-import model.Items.Sword;
+import model.gameobject.Player;
+import model.gameobject.items.Gloves;
+import model.gameobject.items.Sword;
 
 public class TestPlayer {
     
@@ -23,8 +23,12 @@ public class TestPlayer {
 
     @Test
     void testObtainBombBoxAndThrowBomb(){
-        assertEquals(0, testPlayer.getNumBomb());
+        assertEquals(2, testPlayer.getNumBomb());
         testPlayer.obtainBombbox();
+        assertEquals(4, testPlayer.getNumBomb());
+        testPlayer.throwBomb();
+        assertEquals(3, testPlayer.getNumBomb());
+        testPlayer.throwBomb();
         assertEquals(2, testPlayer.getNumBomb());
         testPlayer.throwBomb();
         assertEquals(1, testPlayer.getNumBomb());
@@ -36,20 +40,20 @@ public class TestPlayer {
 
     @Test
     void testContainsItem(){
-        assertFalse(testPlayer.containsItem(new Gloves()));
-        assertFalse(testPlayer.containsItem(new Sword()));
+        assertFalse(testPlayer.containsItem(new Gloves(0,0)));
+        assertFalse(testPlayer.containsItem(new Sword(0,00)));
 
-        testPlayer.getItems().add(new Gloves());
-        assertTrue(testPlayer.containsItem(new Gloves()));
+        testPlayer.getItems().add(new Gloves(0,0));
+        assertTrue(testPlayer.containsItem(new Gloves(0,0)));
 
-        testPlayer.getItems().add(new Sword());
-        assertTrue(testPlayer.containsItem(new Sword()));
+        testPlayer.getItems().add(new Sword(0,0));
+        assertTrue(testPlayer.containsItem(new Sword(0,0)));
     }
 
     @Test
     void testHaveGloves(){
         assertFalse(testPlayer.getIsThrowStraight());
-        testPlayer.getItems().add(new Gloves());
+        testPlayer.getItems().add(new Gloves(0,0));
         testPlayer.haveGloves();
         assertTrue(testPlayer.getIsThrowStraight());
     }
@@ -57,7 +61,7 @@ public class TestPlayer {
     @Test
     void testHaveSword(){
         assertEquals(10, testPlayer.getAttack());
-        testPlayer.getItems().add(new Sword());
+        testPlayer.getItems().add(new Sword(0,0));
         testPlayer.haveSword();
         assertEquals(25, testPlayer.getAttack());
     }
@@ -91,5 +95,23 @@ public class TestPlayer {
         assertEquals(15, testPlayer.heal(5));
         assertEquals(0, testPlayer.takeDamage(18));
         assertEquals(0, testPlayer.heal(100));
+    }
+
+    @Test
+    void testItemGetName(){
+        testPlayer.getItems().add(new Gloves(0,0));
+        testPlayer.getItems().add(new Sword(0,0));
+        assertEquals("Gloves", testPlayer.getItems().get(0).getName());
+        assertEquals("Sword", testPlayer.getItems().get(1).getName());
+    }
+
+    @Test 
+    void testObtainItem(){
+        assertFalse(testPlayer.containsItem(new Gloves(0,0)));
+        assertFalse(testPlayer.obtainItem(new Gloves(0,0)));
+        assertFalse(testPlayer.obtainItem(new Sword(-10,0)));
+        assertTrue(testPlayer.obtainItem(new Sword(1,5)));
+        assertFalse(testPlayer.obtainItem(new Sword(0,6)));
+        assertTrue(testPlayer.obtainItem(new Gloves(0,7)));
     }
 }

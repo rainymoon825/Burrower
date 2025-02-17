@@ -1,11 +1,15 @@
-package model.GameObject;
+package model.gameobject;
 
 import java.util.ArrayList;
 
-import model.Items.Gloves;
-import model.Items.Item;
-import model.Items.Sword;
+import model.PickAxe;
+import model.gameobject.items.Gloves;
+import model.gameobject.items.Item;
+import model.gameobject.items.Sword;
 
+// The player class includes every function relating to the player, which includes:
+// helath, number of bombs, attack stat, list of items, whether the palyer has the glove item, 
+// player movement, taking damage/healing, and picking up items
 public class Player extends GameObject {
 
     private int health;
@@ -13,7 +17,7 @@ public class Player extends GameObject {
     private int attack;
     private ArrayList<Item> items;
     private boolean isThrowStraight;
-
+    private PickAxe pickaxe;
     // REQUIRES: x and y are within bounds of the map
     // EFFECTS: Create player at position (x,y), with 10 health, 
     // zero bombs, no items, and a empty list of achievements
@@ -22,10 +26,11 @@ public class Player extends GameObject {
         posX = x;
         posY = y;
         health = 10;
-        numBomb = 0;
+        numBomb = 2;
         attack = 10;
         items = new ArrayList<>();
         isThrowStraight = false;
+        pickaxe = new PickAxe();
     }
 
     public int getHealth() {
@@ -71,7 +76,7 @@ public class Player extends GameObject {
     // MODIFIES: This
     // EFFECTS: If player has gloves, set isThrowStraight to true.
     public void haveGloves(){
-        if (containsItem(new Gloves())){
+        if (containsItem(new Gloves(0, 0))){
             isThrowStraight = true;
         }
     }
@@ -79,7 +84,7 @@ public class Player extends GameObject {
     // MODIFIES: This
     // EFFECTS: Checks if player has sword. If they do, set attack to 25.
     public void haveSword(){
-        if (containsItem(new Sword())){
+        if (containsItem(new Sword(0, 0))){
             attack = 25;
         }
     }
@@ -129,5 +134,17 @@ public class Player extends GameObject {
         }
 
         return health;
+    }
+
+    // MODIFIES: This
+    // EFFECTS: Return whether player is able to obtain the item. Only able to when x,y distance are both less than 5 from item
+    // Adds item to list of player's items
+    public boolean obtainItem(Item item){
+        if (Math.abs(posX - item.getPosX()) < 5 && Math.abs(posY - item.getPosY()) < 5 && !containsItem(item)){
+
+            items.add(item);
+            return true;
+        }
+        return false;
     }
 }

@@ -2,10 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
-import model.Achievements.Achievement;
-import model.Achievements.BeatTutorial;
-import model.GameObject.Player;
+import model.achievements.Achievement;
+import model.achievements.BeatTutorial;
+import model.gameobject.Player;
+import model.gameobject.items.Item;
 
+// Everything relating to the game itself, such as achivements, the level stage, whether game is over/completed.
 public class Game {
     
     private ArrayList<Achievement> achievements;
@@ -16,8 +18,9 @@ public class Game {
     private int lastLevel;
     private boolean isBeatTutorial;
     private BeatTutorial beatTutorial;
+    private ArrayList<Item> items;
 
-    public Game(Player player){
+    public Game(Player player) {
         achievements = new ArrayList<>();
         isOver = false;
         gameCompleted = false;
@@ -26,14 +29,23 @@ public class Game {
         isBeatTutorial = false;
         beatTutorial = new BeatTutorial();
         this.player = player;
+        items = new ArrayList<>();
     }
 
     public int getLevel() {
         return level;
     }
 
-    public boolean getIsBeatTutorial(){
+    public boolean getIsBeatTutorial() {
         return isBeatTutorial;
+    }
+
+    public ArrayList<Achievement> getAchievements() {
+        return achievements;
+    }
+
+    public ArrayList<Item> getItems() {
+        return items;
     }
 
     // MODIFIES: This
@@ -44,8 +56,8 @@ public class Game {
 
     // MODIFIES: This
     // EFFECTS: Ends game if last level is completed.
-    public boolean lastLevel(){
-        if (level > lastLevel){
+    public boolean lastLevel() {
+        if (level > lastLevel) {
             gameCompleted = true;
         }
 
@@ -54,8 +66,8 @@ public class Game {
 
     // MODIFIES: This
     // EFFECTS: if player health is less than or equal to zero, end game. Return whether game is over.
-    public boolean isGameOver(){
-        if (player.getHealth() == 0){
+    public boolean isGameOver() {
+        if (player.getHealth() == 0) {
             isOver = true;
         }
         return isOver;
@@ -63,23 +75,22 @@ public class Game {
 
     // MODIFIES: This
     // EFFECTS: Beat tutorial
-    public void beatTutorial(){
+    public void beatTutorial() {
         isBeatTutorial = true;
         achievements.add(beatTutorial);
     }
 
     // MODIFEIS: This
     // EFFECTS: returns whether the given achievement is completed
-    public boolean containsAchievement(Achievement subAchievement){
+    public boolean containsAchievement(Achievement subAchievement) {
 
         boolean containsAchivement = false;
 
         for (Achievement achievement: achievements){
-            if (achievement.getClass() == subAchievement.getClass()){
+            if (achievement.getClass() == subAchievement.getClass()) {
                 containsAchivement = true;
             }
         }
         return containsAchivement;
     }
-
 }

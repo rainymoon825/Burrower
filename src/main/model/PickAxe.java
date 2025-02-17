@@ -1,7 +1,9 @@
 package model;
 
-import model.GameObject.Ore;
+import model.gameobject.Ore;
 
+// A pickaxe that the user can use to remove blocks. Using the pickaxe reduces its durability by one.
+// Initially has zero durability, but ores increase its durability. Different types of ore upgrade it by different amounts.
 public class PickAxe {
 
     int durability;
@@ -15,6 +17,14 @@ public class PickAxe {
         return durability;
     }
     
+    // MODIFIES: This
+    // EFFECTS: Reduce durability by 1. If durability is already zero, stay at zero
+    public void usePickAxe(){
+        if (durability != 0){
+            durability--;
+        }
+    }
+
     // MODIFIES: this
     // EFFECTS: Increase durability depending on type of ore
     public void obtainOre(Ore ore){
@@ -28,12 +38,5 @@ public class PickAxe {
             durability += 5;
         }
     }
-
-    // MODIFIES: This
-    // EFFECTS: Reduce durability by 1. If durability is already zero, stay at zero
-    public void usePickAxe(){
-        if (durability != 0){
-            durability--;
-        }
-    }
+    
 }

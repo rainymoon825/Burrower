@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Achievements.BeatTutorial;
-import model.GameObject.Player;
+import model.achievements.BeatTutorial;
+import model.gameobject.Player;
+import model.gameobject.items.Gloves;
+import model.gameobject.items.Sword;
 
 
 public class TestGame {
@@ -16,12 +18,36 @@ public class TestGame {
     Game testGame;
     Player testPlayer;
     BeatTutorial testBeatTutorial;
+    Sword testSword;
+    Gloves testGloves;
 
     @BeforeEach
     void runBefore() {
         testPlayer = new Player(0, 0);
         testGame = new Game(testPlayer);
         testBeatTutorial = new BeatTutorial();
+    }
+
+    @Test
+    void testGetAchievements(){
+        assertEquals(0, testGame.getAchievements().size());
+        testGame.beatTutorial();
+        assertEquals(1, testGame.getAchievements().size());
+        assertEquals(testBeatTutorial.getClass(), testGame.getAchievements().get(0).getClass());
+    }
+
+    @Test
+    void testGetItems(){
+
+        testGloves = new Gloves(0, 0);
+        testSword = new Sword(0, 0);
+
+        assertEquals(0, testGame.getItems().size());
+        testGame.getItems().add(new Gloves(1, 1));
+        testGame.getItems().add(new Sword(2, 3));
+        assertEquals(2, testGame.getItems().size());
+        assertEquals(testGloves.getClass(), testGame.getItems().get(0).getClass());
+        assertEquals(testSword.getClass(), testGame.getItems().get(1).getClass());
     }
 
     @Test
@@ -56,10 +82,5 @@ public class TestGame {
         assertTrue(testGame.containsAchievement(testBeatTutorial));
 
     }
-
-
-
-
-
 
 }

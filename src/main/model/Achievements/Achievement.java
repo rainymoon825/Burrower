@@ -1,9 +1,9 @@
-package model.Achievements;
+package model.achievements;
 
+// An abstract class for all achivements. Every achievement has a name.
 public abstract class Achievement {
     
     protected String name;
-    protected boolean isDone = false;
 
     public String getName() {
         return name;

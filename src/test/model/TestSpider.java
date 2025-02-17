@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.GameObject.Enemies.Spider;
+import model.gameobject.enemies.Spider;
 
 public class TestSpider {
     
@@ -23,10 +23,13 @@ public class TestSpider {
         assertEquals(0, testSpider.getPosY());
         testSpider.jump("low");
         assertEquals(-5, testSpider.getPosY());
+        testSpider.jump("low");
+        assertEquals(-10, testSpider.getPosY());
         testSpider.jump("high");
-        assertEquals(-15, testSpider.getPosY());
+        assertEquals(-20, testSpider.getPosY());
         testSpider.jump("high");
-        assertEquals(-25, testSpider.getPosY());
+        assertEquals(-30, testSpider.getPosY());
+        
     }
 
     @Test

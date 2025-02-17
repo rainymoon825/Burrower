@@ -1,5 +1,6 @@
 package model;
 
+// The map. In every stage, the size of the map is randomized. Both the horizontal/vertical map size are randomized within three values.
 public class Map {
     
     int mapX;

@@ -1,5 +1,6 @@
-package model.GameObject;
+package model.gameobject;
 
+// An ore of three types: copper, iron, and steel.
 public class Ore extends GameObject{
     
     public enum Type {Copper, Iron, Steel};

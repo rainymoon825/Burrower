@@ -1,16 +1,28 @@
 # My Personal Project
 
+What will the application do?
+- This application is a platformer game, where the map is randomized every time you restart or move on to the next level.
+- Because the tiles are placed at random, the player is given a pickaxe and a bomb to remove some blocks if they need to. 
+- The tiles won't be completely random however, as that will just turn in to a mining simulator. The blocks will be randomized in groups; for example, a 5*6 block of land might spawn top left, or middle or whereever.
+- If the player is able to get through 10 stages without losing all their health to enemies or traps, the player wins. Of course, if they get softlocked and have no bombs or pickaxe durability left, they must restart.
+
+Who will use it?
+Anyone willing to play this game. Anyone who's grading this.
+
+Why is this project of interest to you?
+I enjoy playing platformer games and thought creating one would be interesting. Especially one that doesn't get repetitive from fixed levels and therefore one playthrough is enough to finish the game, and instead where every playthrough is a bit more unique.
  
 
 ## User Story
 
 - As a user, I want to move left and right
-- As a user, I want to jump at different heights
+- As a user, I want to jump
+- As a user, I want to complete the tutorial
 - As a user, I want to excavate blocks using a pickaxe
 - As a user, I want to attack enemies
 - As a user, I want to remove groups of blocks using a bomb
 - As a user, I want to be able to add the durability or the number of bombs to my inventory
 - As a user, I want to add items to my inventory
-- As a user, I want to see the amount of health I have left
+- As a user, I want to always be able to see the amount of health I have left
 - As a user, I want to be able to see the list of items I have in my inventory
 - As a user, I want to be able to see the list of achievements I have completed
