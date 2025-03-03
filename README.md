@@ -26,3 +26,6 @@ I enjoy playing platformer games and thought creating one would be interesting. 
 - As a user, I want to always be able to see the amount of health I have left
 - As a user, I want to be able to see the list of items I have in my inventory
 - As a user, I want to be able to see the list of achievements I have completed
+
+- As a user, when I quit the application, I want the option to save the current state of game (list of items, posX, etc).
+- As a user, I want the option to resume from the point I have saved.

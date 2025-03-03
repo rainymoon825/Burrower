@@ -1,0 +1,17 @@
+{
+    "achievements": [],
+    "level": 1,
+    "isOver": false,
+    "gameCompleted": false,
+    "items": [],
+    "isBeatTutorial": false,
+    "player": {
+        "posX": -20,
+        "posY": 100,
+        "attack": 10,
+        "health": 10,
+        "isThrowStraight": false,
+        "numBomb": 2,
+        "items": []
+    }
+}

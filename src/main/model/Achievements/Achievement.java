@@ -1,7 +1,11 @@
 package model.achievements;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // An abstract class for all achivements. Every achievement has a name.
-public abstract class Achievement {
+public abstract class Achievement implements Writable {
     
     protected String name;
 
@@ -13,5 +17,6 @@ public abstract class Achievement {
         this.name = name;
     }
 
-    
+    @Override
+    public abstract JSONObject toJson();
 }

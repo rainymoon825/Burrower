@@ -2,15 +2,19 @@ package model.gameobject;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import model.PickAxe;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Item;
 import model.gameobject.items.Sword;
+import persistence.Writable;
 
 // The player class includes every function relating to the player, which includes:
 // helath, number of bombs, attack stat, list of items, whether the palyer has the glove item, 
 // player movement, taking damage/healing, and picking up items
-public class Player extends GameObject {
+public class Player extends GameObject implements Writable {
 
     private int health;
     private int numBomb;
@@ -31,6 +35,39 @@ public class Player extends GameObject {
         items = new ArrayList<>();
         isThrowStraight = false;
         pickaxe = new PickAxe();
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("posX", posX);
+        json.put("posY", posY);
+        json.put("health", health);
+        json.put("numBomb", numBomb);
+        json.put("attack", attack);
+        json.put("items", new JSONArray(items));
+        json.put("isThrowStraight", isThrowStraight);
+        return json;
+    }
+
+    public void addItem(Item item) {
+        items.add(item);
+    }
+
+    public void setAttack(int attack) {
+        this.attack = attack;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+    
+    public void setNumBomb(int numBomb) {
+        this.numBomb = numBomb;
+    }
+
+    public void setIsThrowStraight(boolean isThrowStraight) {
+        this.isThrowStraight = isThrowStraight;
     }
 
     public int getHealth() {

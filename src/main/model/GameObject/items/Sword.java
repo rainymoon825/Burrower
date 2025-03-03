@@ -1,5 +1,7 @@
 package model.gameobject.items;
 
+import org.json.JSONObject;
+
 // The sword item, placed at x,y
 public class Sword extends Item {
       
@@ -7,5 +9,15 @@ public class Sword extends Item {
         name = "Sword";
         posX = x;
         posY = y;
+    }
+
+    @Override
+    // EFFECTS: Convert/save as json, and return the jsonObject
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("posX", posX);
+        json.put("posY", posY);
+        return json;
     }
 }

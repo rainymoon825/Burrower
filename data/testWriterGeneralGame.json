@@ -1,0 +1,32 @@
+{
+    "achievements": [{"name": "You beat the tutorial!"}],
+    "level": 1,
+    "isOver": false,
+    "gameCompleted": false,
+    "items": [
+        {
+            "posX": 0,
+            "posY": 0,
+            "name": "Gloves"
+        },
+        {
+            "posX": 10,
+            "posY": 10,
+            "name": "Sword"
+        }
+    ],
+    "isBeatTutorial": false,
+    "player": {
+        "posX": 10,
+        "posY": 10,
+        "attack": 10,
+        "health": 10,
+        "isThrowStraight": false,
+        "numBomb": 2,
+        "items": [{
+            "posX": 10,
+            "posY": 10,
+            "name": "Sword"
+        }]
+    }
+}
