@@ -37,7 +37,10 @@ I enjoy playing platformer games and thought creating one would be interesting. 
 - You can locate my visual component by looking at the item panel, where all items are displayed
     - By clicking on items on the item panel,  you can turn on/off the abilities of those items
     - By hovering, you can see the description on the item's ability 
-- You can optionally save the state of my application by pressing "q", then "s" to save and "n" to not save
-- You can reload the state of my application by pressing "l"
+- You can optionally save AND load the state of my application by pressing "q", then using buttons for save/don't save/load
 
-## TODO 3/22
+## Image citations
+- Gloves:
+https://spelunky.fyi/journal/items/pitchers-mitt/
+- Player: https://www.deviantart.com/tag/spelunky?cursor=MTQwYWI2MjA9MTQmNTkwYWNhZDA9MjE0Jjc4MDA5OTgyJTVCMCU1RD01NDUyODMyNTEmNzgwMDk5ODIlNUIxJTVEPTU4OTkxMDc0OSY3ODAwOTk4MiU1QjIlNUQ9ODE3NjIzMjgwJjc4MDA5OTgyJTVCMyU1RD01MDkyMjEwMjQmNzgwMDk5ODIlNUI0JTVEPTcwMzU1NTU2MA
+- Sword: https://pngimg.com/image/5525

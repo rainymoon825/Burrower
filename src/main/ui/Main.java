@@ -4,8 +4,8 @@ import model.Game;
 import model.Map;
 import model.gameobject.Player;
 
+// Run this class
 public class Main {
-
 
     public static void main(String[] args) {
 
@@ -13,13 +13,5 @@ public class Main {
         Game game = new Game(player);
         Map map = new Map();
         new Spelunker(game, map);
-        /* 
-        Player player = new Player(0, 100);
-        Game game = new Game(player);
-        game.addItem(new Sword(0, 100)); // add sword to game
-        game.addAchievement(new BeatTutorial()); // add achievement to game
-        Controls controls = new Controls(game);
-        controls.startGame();
-        */ 
     }
 }

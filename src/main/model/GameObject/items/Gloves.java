@@ -14,6 +14,7 @@ public class Gloves extends Item {
         sizeX = 30;
         sizeY = 20;
         image = new ImageIcon("images/gloves.png");
+        description = "This glove allows you to throw bombs straight!";
     }
 
     @Override

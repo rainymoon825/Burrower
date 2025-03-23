@@ -95,7 +95,7 @@ public class Player extends GameObject implements Writable {
         this.game = game;
     }
 
-    public Game getGame(){
+    public Game getGame() {
         return game;
     }
 
@@ -111,7 +111,7 @@ public class Player extends GameObject implements Writable {
         return pickaxe;
     }
 
-    public int getJumpCount(){
+    public int getJumpCount() {
         return jumpCount;
     }
 
@@ -144,10 +144,10 @@ public class Player extends GameObject implements Writable {
     }
 
     // MODIFIES: This
-    // EFFECTS: Checks if player has sword. If they do, set attack to 25.
+    // EFFECTS: Checks if player has sword. If they do, increase attack by 15
     public void haveSword() {
         if (containsItem(new Sword(0, 0))) {
-            attack = 25;
+            attack += 15;
         }
     }
 
@@ -203,7 +203,7 @@ public class Player extends GameObject implements Writable {
     // Only able to when x,y distance are both less than 100 from item.
     // Adds item to list of player's items
     public boolean obtainItem(Item item) {
-        if (Math.abs(posX - item.getPosX()) < 100 && Math.abs(posY - item.getPosY()) < 100 && !containsItem(item)) {
+        if (Math.abs(posX - item.getPosX()) < 50 && Math.abs(posY - item.getPosY()) < 50 && !containsItem(item)) {
 
             items.add(item);
             return true;
@@ -211,4 +211,35 @@ public class Player extends GameObject implements Writable {
         return false;
     }
 
+
+    public void enable(Item item) {
+        if (this.containsItem(item)) {
+            if (item.getName() == "Gloves") {
+                haveGloves();
+            } else if (item.getName() == "Sword") {
+                haveSword();
+            }
+        }
+    }
+
+    public void disable(Item item) {
+        if (this.containsItem(item)) {
+            if (item.getName() == "Gloves") {
+                isThrowStraight = false;
+            } else if (item.getName() == "Sword") {
+                attack -= 15;
+            }
+        }
+    }
+
+    public boolean isEnabled(Item item) {
+        if (this.containsItem(item)) {
+            if (item.getName() == "Gloves") {
+                return isThrowStraight;
+            } else if (item.getName() == "Sword") {
+                return (attack == 25);
+            }
+        }
+        return false;
+    }
 }

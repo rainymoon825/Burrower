@@ -15,6 +15,7 @@ public class Sword extends Item {
         sizeX = 15;
         sizeY = 40;
         image = new ImageIcon("images/sword.png");
+        description = "This sword increases your attack greatly!";
     }
 
     @Override

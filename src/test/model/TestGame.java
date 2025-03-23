@@ -31,9 +31,10 @@ public class TestGame {
     @Test
     void testGetAchievements() {
         assertEquals(0, testGame.getAchievements().size());
-        testGame.beatTutorial();
+        testGame.setIsBeatTutorial(true);
+        testGame.isBeatTutorial();
         assertEquals(1, testGame.getAchievements().size());
-        assertTrue(testGame.getAchievements().contains(testBeatTutorial));
+        assertTrue(testGame.containsAchievement(testBeatTutorial));
     }
 
     @Test
@@ -77,7 +78,8 @@ public class TestGame {
     void testBeatTutorial() {
         assertEquals("You beat the tutorial!", testBeatTutorial.getName());
         assertFalse(testGame.getIsBeatTutorial());
-        testGame.beatTutorial();
+        testGame.setIsBeatTutorial(true);
+        testGame.isBeatTutorial();
         assertTrue(testGame.getIsBeatTutorial());
         assertTrue(testGame.containsAchievement(testBeatTutorial));
 

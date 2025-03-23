@@ -15,6 +15,7 @@
     }],
 
     "isBeatTutorial": false,
+    "mapY": 50,
     "player": {
         "posX": 10,
         "posY": 10,
@@ -27,5 +28,6 @@
             "posY": 10,
             "name": "Sword"
         }]
-    }
+    },
+    "mapX": 120
 }

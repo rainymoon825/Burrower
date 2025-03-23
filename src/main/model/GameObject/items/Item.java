@@ -9,9 +9,14 @@ import persistence.Writable;
 public abstract class Item extends GameObject implements Writable {
 
     protected String name;
-
+    protected String description;
+    
     public String getName() {
         return name;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     @Override

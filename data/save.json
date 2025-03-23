@@ -1,26 +1,38 @@
 {
-    "achievements": [],
+    "achievements": [
+        {"name": "You beat the tutorial!"},
+        {"name": "You jumped once!"}
+    ],
     "level": 1,
     "isOver": false,
     "gameCompleted": false,
-    "items": [],
-    "isBeatTutorial": false,
-    "mapY": 80,
+    "items": [{
+        "posX": 10,
+        "posY": 10,
+        "sizeX": 30,
+        "name": "Gloves",
+        "icon": "images/gloves.png",
+        "description": "This glove allows you to throw bombs straight!",
+        "sizeY": 20
+    }],
+    "isBeatTutorial": true,
+    "mapY": 120,
     "player": {
-        "posX": 5,
-        "posY": -15,
+        "posX": 200,
+        "posY": 60,
         "attack": 10,
         "health": 10,
         "isThrowStraight": false,
         "numBomb": 2,
         "items": [{
-            "posX": 10,
-            "sizeX": 30,
+            "posX": 200,
             "posY": 10,
-            "name": "Gloves",
-            "icon": "images/gloves.png",
-            "sizeY": 20
+            "sizeX": 15,
+            "name": "Sword",
+            "icon": "images/sword.png",
+            "description": "This sword increases your attack greatly!",
+            "sizeY": 40
         }]
     },
-    "mapX": 80
+    "mapX": 120
 }

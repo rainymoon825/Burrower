@@ -68,7 +68,7 @@ public class Game implements Writable {
     public void setMapY(int mapY) {
         this.mapY = mapY;
     }
-    
+
     public void addAchievement(Achievement achievement) {
         achievements.add(achievement);
     }
@@ -80,6 +80,7 @@ public class Game implements Writable {
     public void removeItem(Item item) {
         items.remove(item);
     }
+
     public void setIsOver(Boolean isOver) {
         this.isOver = isOver;
     }
@@ -151,9 +152,10 @@ public class Game implements Writable {
 
     // MODIFIES: This
     // EFFECTS: Beat tutorial
-    public void beatTutorial() {
-        isBeatTutorial = true;
-        achievements.add(beatTutorial);
+    public void isBeatTutorial() {
+        if (isBeatTutorial = true) {
+            achievements.add(beatTutorial);
+        }
     }
 
     // MODIFIES: This

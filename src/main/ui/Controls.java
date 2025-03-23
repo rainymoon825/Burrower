@@ -6,7 +6,7 @@ import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.List;
 
 import javax.swing.Timer;
 
@@ -18,29 +18,36 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 public class Controls {
-    
-    // Referenced: https://www.w3schools.com/java/java_user_input.asp
+
+    // References: https://www.w3schools.com/java/java_user_input.asp
     // Referenced: JsonSerializationDemo project
 
     private static final int INTERVAL = 10;
     private static final String JSON_STORE = "./data/save.json";
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
-    Scanner scan;
-    Game game;
-    Player player;
-    boolean quit;
-    GamePanel gp;
-    ItemPanel ip;
-    
-    public Controls(Game game, GamePanel gp, ItemPanel ip) {
+    private boolean clickedO;
+    private boolean clickedQ;
+    private Game game;
+    private Player player;
+    private GamePanel gp;
+    private ItemPanel ip;
+    private AchievementsPanel ap;
+    private PersistencePanel pp;
+
+    // Everything regarding controls (pressing keys). save/loadgame/timer included
+    public Controls(Game game, GamePanel gp, ItemPanel ip, AchievementsPanel ap, PersistencePanel pp) {
         this.game = game;
         this.gp = gp;
         this.ip = ip;
+        this.ap = ap;
+        this.pp = pp;
         player = game.getPlayer();
         this.jsonWriter = new JsonWriter(JSON_STORE);
         this.jsonReader = new JsonReader(JSON_STORE);
-        quit = false;
+
+        clickedO = false;
+        clickedQ = false;
     }
 
     public void setGame(Game game) {
@@ -48,69 +55,91 @@ public class Controls {
         player = game.getPlayer();
     }
 
+    public void setPP(PersistencePanel pp) {
+        this.pp = pp;
+    }
+
+    // https://docs.oracle.com/javase/7/docs/api/java/awt/event/KeyListener.html
+    // https://docs.oracle.com/javase/8/javafx/api/javafx/scene/input/KeyCode.html
+    // https://stackoverflow.com/questions/15384486/java-concurrent-modification-exception-error
     // Responds to key press codes
-	// modifies: this
-	// effects:  
-	public void keyPressed(int keyCode) {
-		if (keyCode == KeyEvent.VK_L) {
-			loadGame();
-        }
-		else if (keyCode == KeyEvent.VK_A)
-			player.run(-5);
-		else if (keyCode == KeyEvent.VK_D)
-			player.run(5);
-        else if (keyCode == KeyEvent.VK_W)
+    // modifies: game, achievementsPanel, gamePanel, ItemPanel, persistencePanel
+    // effects: respond to various keyEvents
+    @SuppressWarnings("methodlength")
+    public void keyPressed(int keyCode) {
+
+        if (keyCode == KeyEvent.VK_L) {
+            loadGame();
+        } else if (keyCode == KeyEvent.VK_A) {
+            player.run(-5);
+        } else if (keyCode == KeyEvent.VK_D) {
+            player.run(5);
+        } else if (keyCode == KeyEvent.VK_W) {
             player.jump(5);
-        else if (keyCode == KeyEvent.VK_O)
-            for (Achievement achievement: game.getAchievements()) {
-                System.out.println(achievement.getName());
+        } else if (keyCode == KeyEvent.VK_O) {
+            if (clickedO == false) {
+                clickedO = !clickedO;
+                ap.setVisible(true);
+            } else {
+                clickedO = !clickedO;
+                ap.setVisible(false);
             }
-            // maybe make this a button
-        else if (keyCode == KeyEvent.VK_Z)
+        } else if (keyCode == KeyEvent.VK_Z) {
             player.throwBomb();
-        else if (keyCode == KeyEvent.VK_X)
+        } else if (keyCode == KeyEvent.VK_X) {
             System.out.println("excavated");
-        else if (keyCode == KeyEvent.VK_C)
+        } else if (keyCode == KeyEvent.VK_C) {
             System.out.println("attacked");
-        else if (keyCode == KeyEvent.VK_V) {
-            for (Item item: game.getItems()) {
-                player.obtainItem(item);
+        } else if (keyCode == KeyEvent.VK_V) {
+            List<Item> deleteList = new ArrayList<>();
+
+            for (Item item : game.getItems()) {
+                if (player.obtainItem(item)) {
+                    deleteList.add(item);
+                }
+            }
+
+            for (Item item : deleteList) {
                 game.removeItem(item);
             }
-        }
-        else if (keyCode == KeyEvent.VK_Q) {
-            quit = true;
-            System.out.println("Save?");
-        }
-
-        if (quit) {
-            if (keyCode == KeyEvent.VK_Y) {
-                saveGame();
-                System.exit(0);
-            } else if (keyCode == KeyEvent.VK_N) {
-                System.exit(0);
+        } else if (keyCode == KeyEvent.VK_Q) {
+            if (clickedQ == false) {
+                clickedQ = !clickedQ;
+                pp.setVisible(true);
+            } else {
+                clickedQ = !clickedQ;
+                pp.setVisible(false);
             }
         }
-	}
 
+        game.isJumpOnceAchievement();
+        game.isBeatTutorial();
+
+        gp.repaint();
+        ip.update();
+        ap.update();
+    }
+
+    // https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
     // Set up timer
-	// modifies: none
-	// effects:  initializes a timer that updates game each
-	//           INTERVAL milliseconds
-	public void addTimer() {
-		Timer t = new Timer(INTERVAL, new ActionListener(){
-			@Override
-			public void actionPerformed(ActionEvent ae) {
-				gp.repaint(); 
-				ip.repaint();
-			}
-		});
-		
-		t.start();
-	}
+    // modifies: none
+    // effects: initializes a timer that updates game each
+    // INTERVAL milliseconds
+    public void addTimer() {
+        Timer t = new Timer(INTERVAL, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent ae) {
+                gp.repaint();
+                ip.update();
+                ap.update();
+            }
+        });
 
-    // EFFECTS: saves the game to file
-    private void saveGame() {
+        t.start();
+    }
+
+    // EFFECTS: saves the game to json file
+    public void saveGame() {
         try {
             jsonWriter.open();
             jsonWriter.write(game);
@@ -122,8 +151,8 @@ public class Controls {
     }
 
     // MODIFIES: this
-    // EFFECTS: loads game from file
-    private void loadGame() {
+    // EFFECTS: loads game from json file
+    public void loadGame() {
         try {
             game = jsonReader.read();
             this.setGame(game);

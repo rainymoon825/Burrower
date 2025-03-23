@@ -20,7 +20,7 @@ public class TestPlayer {
     @BeforeEach
     void runBefore() {
         testGame = new Game(testPlayer);
-        testPlayer = new Player(0, 7);
+        testPlayer = new Player(0, 50);
     }
 
     @Test
@@ -70,11 +70,11 @@ public class TestPlayer {
 
     @Test
     void testJump() {
-        assertEquals(7, testPlayer.getPosY());
+        assertEquals(50, testPlayer.getPosY());
         testPlayer.jump(5);
-        assertEquals(2, testPlayer.getPosY());
+        assertEquals(45, testPlayer.getPosY());
         testPlayer.jump(10);
-        assertEquals(-8, testPlayer.getPosY());
+        assertEquals(35, testPlayer.getPosY());
     }
 
     @Test
@@ -112,8 +112,8 @@ public class TestPlayer {
         assertFalse(testPlayer.containsItem(new Gloves(0,0)));
         assertFalse(testPlayer.obtainItem(new Gloves(0,0)));
         assertFalse(testPlayer.obtainItem(new Sword(-10,0)));
-        assertTrue(testPlayer.obtainItem(new Sword(1,5)));
-        assertFalse(testPlayer.obtainItem(new Sword(0,6)));
-        assertTrue(testPlayer.obtainItem(new Gloves(0,7)));
+        assertFalse(testPlayer.obtainItem(new Sword(1,-1)));
+        assertFalse(testPlayer.obtainItem(new Sword(0,0)));
+        assertTrue(testPlayer.obtainItem(new Gloves(0,1)));
     }
 }

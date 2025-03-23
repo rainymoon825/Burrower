@@ -6,16 +6,25 @@
     "items": [
         {
             "posX": 0,
+            "sizeX": 30,
             "posY": 0,
-            "name": "Gloves"
+            "name": "Gloves",
+            "icon": "images/gloves.png",
+            "description": "This glove allows you to throw bombs straight!",
+            "sizeY": 20
         },
         {
             "posX": 10,
+            "sizeX": 15,
             "posY": 10,
-            "name": "Sword"
+            "name": "Sword",
+            "icon": "images/sword.png",
+            "description": "This sword increases your attack greatly!",
+            "sizeY": 40
         }
     ],
     "isBeatTutorial": false,
+    "mapY": 80,
     "player": {
         "posX": 10,
         "posY": 10,
@@ -25,8 +34,13 @@
         "numBomb": 2,
         "items": [{
             "posX": 10,
+            "sizeX": 15,
             "posY": 10,
-            "name": "Sword"
+            "name": "Sword",
+            "icon": "images/sword.png",
+            "description": "This sword increases your attack greatly!",
+            "sizeY": 40
         }]
-    }
+    },
+    "mapX": 80
 }
