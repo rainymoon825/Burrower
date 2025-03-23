@@ -33,7 +33,7 @@ public class TestGame {
         assertEquals(0, testGame.getAchievements().size());
         testGame.beatTutorial();
         assertEquals(1, testGame.getAchievements().size());
-        assertEquals(testBeatTutorial.getClass(), testGame.getAchievements().get(0).getClass());
+        assertTrue(testGame.getAchievements().contains(testBeatTutorial));
     }
 
     @Test

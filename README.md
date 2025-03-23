@@ -29,3 +29,15 @@ I enjoy playing platformer games and thought creating one would be interesting. 
 
 - As a user, when I quit the application, I want the option to save the current state of game (list of items, posX, etc).
 - As a user, I want the option to resume from the point I have saved.
+
+## Instructions for end user
+
+- You can generate the first required action related to the user story "adding items to item inventory" by pressing "m" when an item is close enough to the player
+- You can generate the second required action related to the user story "adding achievements to list of achievements" by completing various achievements
+- You can locate my visual component by looking at the item panel, where all items are displayed
+    - By clicking on items on the item panel,  you can turn on/off the abilities of those items
+    - By hovering, you can see the description on the item's ability 
+- You can optionally save the state of my application by pressing "q", then "s" to save and "n" to not save
+- You can reload the state of my application by pressing "l"
+
+## TODO 3/22

@@ -1,15 +1,19 @@
 package model.gameobject.items;
 
+import javax.swing.ImageIcon;
+
 import org.json.JSONObject;
 
 // The gloves item, placed at x,y.
 public class Gloves extends Item {
-
-
+    
     public Gloves(int x, int y) {
         name = "Gloves";
         posX = x;
         posY = y;
+        sizeX = 30;
+        sizeY = 20;
+        image = new ImageIcon("images/gloves.png");
     }
 
     @Override

@@ -1,8 +1,14 @@
 package ui;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
+
+import javax.swing.Timer;
 
 import model.Game;
 import model.achievements.Achievement;
@@ -16,19 +22,92 @@ public class Controls {
     // Referenced: https://www.w3schools.com/java/java_user_input.asp
     // Referenced: JsonSerializationDemo project
 
+    private static final int INTERVAL = 10;
     private static final String JSON_STORE = "./data/save.json";
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     Scanner scan;
     Game game;
+    Player player;
+    boolean quit;
+    GamePanel gp;
+    ItemPanel ip;
     
-    public Controls(Player player) {
-        scan = new Scanner(System.in);
-        this.game = new Game(player);
+    public Controls(Game game, GamePanel gp, ItemPanel ip) {
+        this.game = game;
+        this.gp = gp;
+        this.ip = ip;
+        player = game.getPlayer();
         this.jsonWriter = new JsonWriter(JSON_STORE);
         this.jsonReader = new JsonReader(JSON_STORE);
-        startGame();
+        quit = false;
     }
+
+    public void setGame(Game game) {
+        this.game = game;
+        player = game.getPlayer();
+    }
+
+    // Responds to key press codes
+	// modifies: this
+	// effects:  
+	public void keyPressed(int keyCode) {
+		if (keyCode == KeyEvent.VK_L) {
+			loadGame();
+        }
+		else if (keyCode == KeyEvent.VK_A)
+			player.run(-5);
+		else if (keyCode == KeyEvent.VK_D)
+			player.run(5);
+        else if (keyCode == KeyEvent.VK_W)
+            player.jump(5);
+        else if (keyCode == KeyEvent.VK_O)
+            for (Achievement achievement: game.getAchievements()) {
+                System.out.println(achievement.getName());
+            }
+            // maybe make this a button
+        else if (keyCode == KeyEvent.VK_Z)
+            player.throwBomb();
+        else if (keyCode == KeyEvent.VK_X)
+            System.out.println("excavated");
+        else if (keyCode == KeyEvent.VK_C)
+            System.out.println("attacked");
+        else if (keyCode == KeyEvent.VK_V) {
+            for (Item item: game.getItems()) {
+                player.obtainItem(item);
+                game.removeItem(item);
+            }
+        }
+        else if (keyCode == KeyEvent.VK_Q) {
+            quit = true;
+            System.out.println("Save?");
+        }
+
+        if (quit) {
+            if (keyCode == KeyEvent.VK_Y) {
+                saveGame();
+                System.exit(0);
+            } else if (keyCode == KeyEvent.VK_N) {
+                System.exit(0);
+            }
+        }
+	}
+
+    // Set up timer
+	// modifies: none
+	// effects:  initializes a timer that updates game each
+	//           INTERVAL milliseconds
+	public void addTimer() {
+		Timer t = new Timer(INTERVAL, new ActionListener(){
+			@Override
+			public void actionPerformed(ActionEvent ae) {
+				gp.repaint(); 
+				ip.repaint();
+			}
+		});
+		
+		t.start();
+	}
 
     // EFFECTS: saves the game to file
     private void saveGame() {
@@ -47,84 +126,13 @@ public class Controls {
     private void loadGame() {
         try {
             game = jsonReader.read();
+            this.setGame(game);
+            gp.setGame(game);
+            ip.setGame(game);
+
             System.out.println("Loaded from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
-    }
-
-    @SuppressWarnings("methodlength")
-    public void startGame() {
-
-        while (true) {
-            String input;
-
-            input = scan.next();
-            
-            if (input.equals("c")){
-                loadGame();
-            }
-            else if (input.equals("a")) {
-                // Move left
-                game.getPlayer().run(-5);
-                System.out.println("X = " + game.getPlayer().getPosX());
-            } else if (input.equals("d")) {
-                // Move right
-                game.getPlayer().run(5);
-                System.out.println("X = " + game.getPlayer().getPosX());
-            } else if (input.equals("w")) {
-                // Jump
-                game.getPlayer().jump(5);
-                System.out.println("Y = " + game.getPlayer().getPosY());
-            } else if (input.equals("i")) {
-                // Open inventory
-                System.out.println("Opened inventory, List of items you own:");
-
-                for (Item item : game.getPlayer().getItems()) {
-                    System.out.println(item.getName());
-                }
-            } else if (input.equals("o")) {
-                // See list of achivements
-                System.out.println("List of achievements you completed:");
-
-                for (Achievement achievement: game.getAchievements()) {
-                    System.out.println(achievement.getName());
-                }
-            } else if (input.equals("j")) {
-                // Throw bomb
-                game.getPlayer().throwBomb();
-                System.out.println("Threw bomb!");
-            } else if (input.equals("b")) {
-                // Excavate
-                System.out.println("You excavated a block");
-            } else if (input.equals("n")) {
-                // Attack
-                System.out.println("You attacked");
-            } else if (input.equals("m")) {
-                // Obtain item / pick something up (coming)
-                for (Item item: game.getItems()) {
-                    if (game.getPlayer().obtainItem(item)) {
-                        System.out.println("You obtained item(s)!");
-                    }
-                }
-            } else if (input.equals("q")) {
-                // Quit the game
-                System.out.println("Would you like to save your progress?");
-
-                String nextInput = scan.next();
-
-                if (nextInput.equals("y")){
-                    saveGame();
-                    System.out.println("Exited after saving");
-                    break;
-                }
-                else if (nextInput.equals("n")){
-                    System.out.println("Exited without saving");
-                    break;
-                }
-            }
-            System.out.println("Player Health = " + game.getPlayer().getHealth()); 
-        }
-        scan.close();
     }
 }

@@ -2,9 +2,12 @@ package model.gameobject;
 
 import java.util.ArrayList;
 
+import javax.swing.ImageIcon;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import model.Game;
 import model.PickAxe;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Item;
@@ -22,6 +25,8 @@ public class Player extends GameObject implements Writable {
     private ArrayList<Item> items;
     private boolean isThrowStraight;
     private PickAxe pickaxe;
+    private int jumpCount;
+    private Game game;
     // REQUIRES: x and y are within bounds of the map
     // EFFECTS: Create player at position (x,y), with 10 health, 
     // zero bombs, no items, and a empty list of achievements
@@ -35,8 +40,10 @@ public class Player extends GameObject implements Writable {
         items = new ArrayList<>();
         isThrowStraight = false;
         pickaxe = new PickAxe();
+        image = new ImageIcon("images/player.png");
+        jumpCount = 0;
     }
-
+    
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -47,9 +54,11 @@ public class Player extends GameObject implements Writable {
         json.put("attack", attack);
         json.put("items", new JSONArray(items));
         json.put("isThrowStraight", isThrowStraight);
+        json.put("game", game);
         return json;
     }
 
+    
     public void addItem(Item item) {
         items.add(item);
     }
@@ -82,12 +91,28 @@ public class Player extends GameObject implements Writable {
         return attack;
     }
 
+    public void setGame(Game game) {
+        this.game = game;
+    }
+
+    public Game getGame(){
+        return game;
+    }
+
     public ArrayList<Item> getItems() {
         return items;
     }
 
     public boolean getIsThrowStraight() {
         return isThrowStraight;
+    }
+
+    public PickAxe getPickaxe() {
+        return pickaxe;
+    }
+
+    public int getJumpCount(){
+        return jumpCount;
     }
 
     // MODIFIES: This
@@ -138,6 +163,7 @@ public class Player extends GameObject implements Writable {
     // EFFECTS: Decrease player's y position by jumpheight
     public void jump(int jumpHeight) {
         posY -= jumpHeight;
+        jumpCount += 1;
     }
 
     // MODIFIES: This
@@ -174,14 +200,15 @@ public class Player extends GameObject implements Writable {
 
     // MODIFIES: This
     // EFFECTS: Return whether player is able to obtain the item. 
-    // Only able to when x,y distance are both less than 5 from item.
+    // Only able to when x,y distance are both less than 100 from item.
     // Adds item to list of player's items
     public boolean obtainItem(Item item) {
-        if (Math.abs(posX - item.getPosX()) < 5 && Math.abs(posY - item.getPosY()) < 5 && !containsItem(item)) {
+        if (Math.abs(posX - item.getPosX()) < 100 && Math.abs(posY - item.getPosY()) < 100 && !containsItem(item)) {
 
             items.add(item);
             return true;
         }
         return false;
     }
+
 }

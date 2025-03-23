@@ -18,5 +18,10 @@ public abstract class Achievement implements Writable {
     }
 
     @Override
-    public abstract JSONObject toJson();
+    // EFFECTS: Convert/save as json, and return the jsonObject
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        return json;
+    }
 }

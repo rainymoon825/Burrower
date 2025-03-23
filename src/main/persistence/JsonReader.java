@@ -54,14 +54,18 @@ public class JsonReader {
         int level = jsonObject.getInt("level");
         boolean isBeatTutorial = jsonObject.getBoolean("isBeatTutorial");
         Player player = parsePlayer(jsonObject.getJSONObject("player"));
+        int mapX = jsonObject.getInt("mapX");
+        int mapY = jsonObject.getInt("mapY");
 
-        Game jsonGame = new Game(player);
+        Game jsonGame = new Game(player);   
 
         addAchievements(jsonGame, jsonObject);
         jsonGame.setIsOver(isOver);
         jsonGame.setGameCompleted(gameCompleted);
         jsonGame.setLevel(level);
         jsonGame.setIsBeatTutorial(isBeatTutorial);
+        jsonGame.setMapX(mapX);
+        jsonGame.setMapY(mapY);
         addItems(jsonGame, jsonObject);
 
         return jsonGame;
@@ -75,7 +79,7 @@ public class JsonReader {
         int numBomb = jsonObject.getInt("numBomb");
         int attack = jsonObject.getInt("attack");
         boolean isThrowStraight = jsonObject.getBoolean("isThrowStraight");
-
+        
         Player jsonPlayer = new Player(posX, posY);
         jsonPlayer.setHealth(health);
         jsonPlayer.setNumBomb(numBomb);

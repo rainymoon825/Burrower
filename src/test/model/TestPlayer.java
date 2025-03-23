@@ -15,9 +15,11 @@ public class TestPlayer {
     
 
     Player testPlayer;
-
+    Game testGame;
+    
     @BeforeEach
     void runBefore() {
+        testGame = new Game(testPlayer);
         testPlayer = new Player(0, 7);
     }
 

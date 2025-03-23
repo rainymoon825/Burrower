@@ -1,12 +1,15 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import model.achievements.Achievement;
 import model.achievements.BeatTutorial;
+import model.achievements.JumpOnce;
 import model.gameobject.Player;
 import model.gameobject.items.Item;
 import persistence.Writable;
@@ -14,7 +17,7 @@ import persistence.Writable;
 // Everything relating to the game itself, such as achivements, the level stage, whether game is over/completed.
 public class Game implements Writable {
     
-    private ArrayList<Achievement> achievements;
+    private Set<Achievement> achievements;
     private boolean isOver;
     private boolean gameCompleted;
     private Player player;
@@ -22,17 +25,25 @@ public class Game implements Writable {
     private static int lastLevel = 10;
     private boolean isBeatTutorial;
     private BeatTutorial beatTutorial;
+    private JumpOnce jumpOnce;
     private ArrayList<Item> items;
+    private Map map;
+    private int mapX;
+    private int mapY;
 
     public Game(Player player) {
-        achievements = new ArrayList<>();
+        achievements = new HashSet<>();
         isOver = false;
         gameCompleted = false;
         level = 1;
         isBeatTutorial = false;
         beatTutorial = new BeatTutorial();
+        jumpOnce = new JumpOnce();
         this.player = player;
         items = new ArrayList<>();
+        map = new Map();
+        mapX = map.getMapX();
+        mapY = map.getMapX();
     }
     
     @Override
@@ -45,9 +56,19 @@ public class Game implements Writable {
         json.put("isBeatTutorial", isBeatTutorial);
         json.put("player", player.toJson());
         json.put("items", new JSONArray(items));
+        json.put("mapX", mapX);
+        json.put("mapY", mapY);
         return json;
     }
 
+    public void setMapX(int mapX) {
+        this.mapX = mapX;
+    }
+
+    public void setMapY(int mapY) {
+        this.mapY = mapY;
+    }
+    
     public void addAchievement(Achievement achievement) {
         achievements.add(achievement);
     }
@@ -56,6 +77,9 @@ public class Game implements Writable {
         items.add(item);
     }
 
+    public void removeItem(Item item) {
+        items.remove(item);
+    }
     public void setIsOver(Boolean isOver) {
         this.isOver = isOver;
     }
@@ -92,7 +116,7 @@ public class Game implements Writable {
         return isBeatTutorial;
     }
 
-    public ArrayList<Achievement> getAchievements() {
+    public Set<Achievement> getAchievements() {
         return achievements;
     }
 
@@ -132,6 +156,14 @@ public class Game implements Writable {
         achievements.add(beatTutorial);
     }
 
+    // MODIFIES: This
+    // EFFECTS: add jumpOnce achievement to list of achievements
+    public void isJumpOnceAchievement() {
+        if (player.getJumpCount() >= 1) {
+            achievements.add(jumpOnce);
+        }
+    }
+
     // MODIFEIS: This
     // EFFECTS: returns whether the given achievement is completed
     public boolean containsAchievement(Achievement subAchievement) {
@@ -159,4 +191,5 @@ public class Game implements Writable {
         }
         return containsItem;
     }
+
 }

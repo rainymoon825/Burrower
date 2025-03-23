@@ -5,13 +5,22 @@
     "gameCompleted": false,
     "items": [],
     "isBeatTutorial": false,
+    "mapY": 80,
     "player": {
-        "posX": -20,
-        "posY": 100,
+        "posX": 5,
+        "posY": -15,
         "attack": 10,
         "health": 10,
         "isThrowStraight": false,
         "numBomb": 2,
-        "items": []
-    }
+        "items": [{
+            "posX": 10,
+            "sizeX": 30,
+            "posY": 10,
+            "name": "Gloves",
+            "icon": "images/gloves.png",
+            "sizeY": 20
+        }]
+    },
+    "mapX": 80
 }
