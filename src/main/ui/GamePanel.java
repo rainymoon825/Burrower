@@ -35,6 +35,7 @@ public class GamePanel extends JPanel {
         setPreferredSize(new Dimension(m.getMapX(), m.getMapY()));
         setBackground(new Color(56, 17, 9));
         this.game = g;
+        this.map = m;
         player = game.getPlayer();
     }
 

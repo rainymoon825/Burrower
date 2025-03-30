@@ -28,7 +28,7 @@ public class Spelunker extends JFrame {
     // https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#setVisible-boolean-
     // https://docs.oracle.com/javase/8/docs/api/java/awt/BorderLayout.html
     @SuppressWarnings("methodlength")
-    public Spelunker(Game g, Map m) {
+    public Spelunker(Game g) {
         super("Spelunker");
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -36,7 +36,7 @@ public class Spelunker extends JFrame {
         game = g;
         game.addItem(new Gloves(10, 10));
         game.addItem(new Sword(200, 10));
-        map = m;
+        map = new Map();
         gp = new GamePanel(game, map);
         ip = new ItemPanel(game, this);
         ap = new AchievementsPanel(game);
