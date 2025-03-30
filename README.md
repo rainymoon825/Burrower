@@ -75,4 +75,16 @@ Enabled: Gloves
 Sat Mar 29 19:04:34 PDT 2025
 Enabled: Sword
 
-##
+## Phase 4: Task 3
+
+If I had more time, I would have used a singleton design pattern for game; 
+In my UI part, I had to associate game with so many different panels every 
+time and as it showed in the UML diagram, it was not ideal.
+Another improvement that I could have made was instead of defining a 
+"containsAchievement" or "containsItem" method for game or player,
+I simply could have used instanceof to see whether the list contains 
+an instance of an achievement or an item. Perhaps overriding equals.
+I also believe a separate main class is somewhat unnecessary; if I run the spelunker class
+the application runs just as fine.
+Additionally, there were duplication I could remove at places, such as isJumpOnce 
+and isBeatTutorial which coud be abstracted
