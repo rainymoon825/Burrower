@@ -7,6 +7,8 @@ import javax.swing.ImageIcon;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import model.Event;
+import model.EventLog;
 import model.Game;
 import model.PickAxe;
 import model.gameobject.items.Gloves;
@@ -60,7 +62,10 @@ public class Player extends GameObject implements Writable {
 
     
     public void addItem(Item item) {
-        items.add(item);
+        if (!this.containsItem(item)){
+            items.add(item);
+            EventLog.getInstance().logEvent(new Event("Added item to player inventory of items: " + item.getName()));
+        }
     }
 
     public void setAttack(int attack) {
@@ -205,7 +210,7 @@ public class Player extends GameObject implements Writable {
     public boolean obtainItem(Item item) {
         if (Math.abs(posX - item.getPosX()) < 50 && Math.abs(posY - item.getPosY()) < 50 && !containsItem(item)) {
 
-            items.add(item);
+            this.addItem(item);
             return true;
         }
         return false;
@@ -219,6 +224,7 @@ public class Player extends GameObject implements Writable {
             } else if (item.getName() == "Sword") {
                 haveSword();
             }
+            EventLog.getInstance().logEvent(new Event("Enabled: " + item.getName()));
         }
     }
 
@@ -229,6 +235,7 @@ public class Player extends GameObject implements Writable {
             } else if (item.getName() == "Sword") {
                 attack -= 15;
             }
+            EventLog.getInstance().logEvent(new Event("Disabled: " + item.getName()));
         }
     }
 

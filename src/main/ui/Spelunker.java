@@ -30,10 +30,9 @@ public class Spelunker extends JFrame {
     @SuppressWarnings("methodlength")
     public Spelunker(Game g, Map m) {
         super("Spelunker");
-        
+
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setUndecorated(false);
-        setVisible(true);
         game = g;
         game.addItem(new Gloves(10, 10));
         game.addItem(new Sword(200, 10));
@@ -42,7 +41,7 @@ public class Spelunker extends JFrame {
         ip = new ItemPanel(game, this);
         ap = new AchievementsPanel(game);
         controls = new Controls(game, gp, ip, ap, pp);
-        pp = new PersistencePanel(controls);
+        pp = new PersistencePanel(controls, game);
         controls.setPP(pp);
         controls.setGame(game);
         add(gp);

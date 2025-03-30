@@ -1,7 +1,5 @@
-package ca.ubc.cpsc210.alarm.test;
+package model;
 
-import ca.ubc.cpsc210.alarm.model.Event;
-import ca.ubc.cpsc210.alarm.model.EventLog;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Unit tests for the EventLog class
  */
 public class EventLogTest {
+    // https://github.students.cs.ubc.ca/CPSC210/AlarmSystem
 	private Event e1;
 	private Event e2;
 	private Event e3;

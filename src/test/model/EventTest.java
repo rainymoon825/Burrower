@@ -1,6 +1,5 @@
-package ca.ubc.cpsc210.alarm.test;
+package model;
 
-import ca.ubc.cpsc210.alarm.model.Event;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * Unit tests for the Event class
  */
 public class EventTest {
+    // https://github.students.cs.ubc.ca/CPSC210/AlarmSystem
 	private Event e;
 	private Date d;
 	

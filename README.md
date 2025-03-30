@@ -44,3 +44,35 @@ I enjoy playing platformer games and thought creating one would be interesting. 
 https://spelunky.fyi/journal/items/pitchers-mitt/
 - Player: https://www.deviantart.com/tag/spelunky?cursor=MTQwYWI2MjA9MTQmNTkwYWNhZDA9MjE0Jjc4MDA5OTgyJTVCMCU1RD01NDUyODMyNTEmNzgwMDk5ODIlNUIxJTVEPTU4OTkxMDc0OSY3ODAwOTk4MiU1QjIlNUQ9ODE3NjIzMjgwJjc4MDA5OTgyJTVCMyU1RD01MDkyMjEwMjQmNzgwMDk5ODIlNUI0JTVEPTcwMzU1NTU2MA
 - Sword: https://pngimg.com/image/5525
+
+## Phase 4: Task 2
+Sat Mar 29 19:04:21 PDT 2025
+Added achievement to list of player's achievements: You beat the tutorial!
+Sat Mar 29 19:04:23 PDT 2025
+Added achievement to list of player's achievements: You jumped once!
+Sat Mar 29 19:04:25 PDT 2025
+Added item to player inventory of items: Sword
+Sat Mar 29 19:04:26 PDT 2025
+Enabled: Sword
+Sat Mar 29 19:04:26 PDT 2025
+Disabled: Sword
+Sat Mar 29 19:04:27 PDT 2025
+Enabled: Sword
+Sat Mar 29 19:04:27 PDT 2025
+Disabled: Sword
+Sat Mar 29 19:04:30 PDT 2025
+Added item to player inventory of items: Gloves
+Sat Mar 29 19:04:30 PDT 2025
+Enabled: Gloves
+Sat Mar 29 19:04:32 PDT 2025
+Enabled: Sword
+Sat Mar 29 19:04:32 PDT 2025
+Disabled: Sword
+Sat Mar 29 19:04:33 PDT 2025
+Disabled: Gloves
+Sat Mar 29 19:04:33 PDT 2025
+Enabled: Gloves
+Sat Mar 29 19:04:34 PDT 2025
+Enabled: Sword
+
+##

@@ -71,6 +71,7 @@ public class Game implements Writable {
 
     public void addAchievement(Achievement achievement) {
         achievements.add(achievement);
+        EventLog.getInstance().logEvent(new Event("Added achievement to list of player's achievements: " + achievement.getName()));
     }
 
     public void addItem(Item item) {
@@ -153,16 +154,16 @@ public class Game implements Writable {
     // MODIFIES: This
     // EFFECTS: Beat tutorial
     public void isBeatTutorial() {
-        if (isBeatTutorial = true) {
-            achievements.add(beatTutorial);
+        if (isBeatTutorial = true && !containsAchievement(beatTutorial)) {
+            this.addAchievement(beatTutorial);
         }
     }
 
     // MODIFIES: This
     // EFFECTS: add jumpOnce achievement to list of achievements
     public void isJumpOnceAchievement() {
-        if (player.getJumpCount() >= 1) {
-            achievements.add(jumpOnce);
+        if (player.getJumpCount() >= 1 && !containsAchievement(jumpOnce)) {
+            this.addAchievement(jumpOnce);
         }
     }
 
@@ -194,4 +195,9 @@ public class Game implements Writable {
         return containsItem;
     }
 
+    public void printLog() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+        }
+    }
 }

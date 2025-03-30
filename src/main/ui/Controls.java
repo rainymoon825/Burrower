@@ -11,7 +11,6 @@ import java.util.List;
 import javax.swing.Timer;
 
 import model.Game;
-import model.achievements.Achievement;
 import model.gameobject.Player;
 import model.gameobject.items.Item;
 import persistence.JsonReader;

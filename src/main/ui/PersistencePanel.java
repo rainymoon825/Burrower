@@ -2,6 +2,7 @@ package ui;
 
 import javax.swing.*;
 
+import model.Game;
 import ui.actionlisteners.LoadButtonClickListener;
 import ui.actionlisteners.NoSaveButtonClickListener;
 import ui.actionlisteners.SaveButtonClickListener;
@@ -18,8 +19,9 @@ public class PersistencePanel extends JPanel {
     private JButton saveButton;
     private JButton noSaveButton;
     private JButton loadButton;
-
-    public PersistencePanel(Controls c) {
+    private Game game;
+    
+    public PersistencePanel(Controls c, Game game) {
         setLayout(new FlowLayout(FlowLayout.LEFT));
         setBackground(new Color(180, 180, 180));
         setPreferredSize(new Dimension(200, 50));
@@ -28,8 +30,8 @@ public class PersistencePanel extends JPanel {
         noSaveButton = new JButton("Don't Save:" + "\n" + " You'll lose your progress");
         loadButton = new JButton("Load");
 
-        saveButton.addActionListener(new SaveButtonClickListener(c));
-        noSaveButton.addActionListener(new NoSaveButtonClickListener());
+        saveButton.addActionListener(new SaveButtonClickListener(c, game));
+        noSaveButton.addActionListener(new NoSaveButtonClickListener(game));
         loadButton.addActionListener(new LoadButtonClickListener(c));
 
         add(saveButton);
