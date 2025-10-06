@@ -11,7 +11,8 @@ import java.util.List;
 import javax.swing.Timer;
 
 import model.Game;
-import model.gameobject.Player;
+import model.Player;
+import model.gameobject.PlayerObject;
 import model.gameobject.items.Item;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -29,6 +30,7 @@ public class Controls {
     private boolean clickedQ;
     private Game game;
     private Player player;
+    private PlayerObject playerObj;
     private GamePanel gp;
     private ItemPanel ip;
     private AchievementsPanel ap;
@@ -41,7 +43,7 @@ public class Controls {
         this.ip = ip;
         this.ap = ap;
         this.pp = pp;
-        player = game.getPlayer();
+        playerObj = game.getPlayer().getPlayerObject();
         this.jsonWriter = new JsonWriter(JSON_STORE);
         this.jsonReader = new JsonReader(JSON_STORE);
 
@@ -69,12 +71,15 @@ public class Controls {
 
         if (keyCode == KeyEvent.VK_L) {
             loadGame();
-        } else if (keyCode == KeyEvent.VK_A) {
-            player.run(-5);
-        } else if (keyCode == KeyEvent.VK_D) {
-            player.run(5);
-        } else if (keyCode == KeyEvent.VK_W) {
-            player.jump(5);
+        } else if (keyCode == KeyEvent.VK_LEFT) {
+            // run left
+            playerObj.run(-5);
+        } else if (keyCode == KeyEvent.VK_RIGHT) {
+            // run right
+            playerObj.run(5);
+        } else if (keyCode == KeyEvent.VK_UP) {
+            // jump
+            playerObj.jump(5);
         } else if (keyCode == KeyEvent.VK_O) {
             if (clickedO == false) {
                 clickedO = !clickedO;
@@ -101,7 +106,7 @@ public class Controls {
             for (Item item : deleteList) {
                 game.removeItem(item);
             }
-        } else if (keyCode == KeyEvent.VK_Q) {
+        } else if (keyCode == KeyEvent.VK_ESCAPE) {
             if (clickedQ == false) {
                 clickedQ = !clickedQ;
                 pp.setVisible(true);
@@ -128,6 +133,7 @@ public class Controls {
         Timer t = new Timer(INTERVAL, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent ae) {
+                playerObj.update();
                 gp.repaint();
                 ip.update();
                 ap.update();

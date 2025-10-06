@@ -1,9 +1,10 @@
 package persistence;
 
 import model.Game;
+import model.Player;
 import model.achievements.Achievement;
 import model.achievements.BeatTutorial;
-import model.gameobject.Player;
+import model.gameobject.PlayerObject;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Item;
 import model.gameobject.items.Sword;
@@ -71,20 +72,32 @@ public class JsonReader {
         return jsonGame;
     }
 
-    // EFFECTS: parses player from JSON object and returns it
-    private Player parsePlayer(JSONObject jsonObject) {
+    // EFFECTS: parses playerObject from JSON object and returns it
+    private PlayerObject parsePlayerObject(JSONObject jsonObject) {
         int posX = jsonObject.getInt("posX");
         int posY = jsonObject.getInt("posY");
+
+        PlayerObject jsonPlayerObject = new PlayerObject(posX, posY);
+
+        return jsonPlayerObject;
+    }
+
+    // EFFECTS: parses player from JSON object and returns it
+    private Player parsePlayer(JSONObject jsonObject) {
         int health = jsonObject.getInt("health");
         int numBomb = jsonObject.getInt("numBomb");
         int attack = jsonObject.getInt("attack");
         boolean isThrowStraight = jsonObject.getBoolean("isThrowStraight");
-        
-        Player jsonPlayer = new Player(posX, posY);
+
+        JSONObject playerObjJson = jsonObject.getJSONObject("playerObject");
+        PlayerObject playerObj = parsePlayerObject(playerObjJson);
+
+        Player jsonPlayer = new Player(playerObj);
         jsonPlayer.setHealth(health);
         jsonPlayer.setNumBomb(numBomb);
         jsonPlayer.setAttack(attack);
         jsonPlayer.setIsThrowStraight(isThrowStraight);
+
         addItems(jsonPlayer, jsonObject);
 
         return jsonPlayer;

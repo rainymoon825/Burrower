@@ -8,7 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import model.achievements.BeatTutorial;
-import model.gameobject.Player;
+import model.gameobject.PlayerObject;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Sword;
 
@@ -16,6 +16,7 @@ import model.gameobject.items.Sword;
 public class TestGame {
     
     Game testGame;
+    PlayerObject testPlayerObject;
     Player testPlayer;
     BeatTutorial testBeatTutorial;
     Sword testSword;
@@ -23,7 +24,8 @@ public class TestGame {
 
     @BeforeEach
     void runBefore() {
-        testPlayer = new Player(0, 0);
+        testPlayerObject = new PlayerObject(0, 0);
+        testPlayer = new Player(testPlayerObject);
         testGame = new Game(testPlayer);
         testBeatTutorial = new BeatTutorial();
     }

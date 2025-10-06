@@ -95,3 +95,4 @@ and isBeatTutorial which coud be abstracted
 
 I feel that there were unnecessary amount of fields for my ui classes, I could have had 
 everything refer to controls and use getters in the control class for game, player, etc.,
+

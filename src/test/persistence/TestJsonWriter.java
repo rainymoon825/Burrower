@@ -1,7 +1,8 @@
 package persistence;
 
 import model.Game;
-import model.gameobject.Player;
+import model.Player;
+import model.gameobject.PlayerObject;
 import model.achievements.BeatTutorial;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Sword;
@@ -17,7 +18,9 @@ class TestJsonWriter extends TestJson {
     @Test
     void testWriterInvalidFile() {
         try {
-            Game game = new Game(new Player(0, 100));
+            PlayerObject playerObj = new PlayerObject(0, 100);
+            Player player = new Player(playerObj);
+            Game game = new Game(player);
             JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
             writer.open();
             fail("IOException was expected");
@@ -29,7 +32,8 @@ class TestJsonWriter extends TestJson {
     @Test
     void testWriterGeneralGame() {
         try {
-            Player player = new Player(10, 10);
+            PlayerObject playerObj = new PlayerObject(10, 10);
+            Player player = new Player(playerObj);
             Game game = new Game(player);
             game.addItem(new Gloves(0, 0));
             game.addItem(new Sword(10, 10));
@@ -43,7 +47,7 @@ class TestJsonWriter extends TestJson {
             JsonReader reader = new JsonReader("./data/testWriterGeneralGame.json");
             game = reader.read();
             player = game.getPlayer();
-            checkGame(false, false, player, 1, true, game);
+            checkGame(false, false, player, playerObj, 1, true, game);
             checkPlayer(10, 10, 10, 2, 10, false, player);
             assertTrue(game.containsAchievement(new BeatTutorial()));
             assertTrue(game.containsItem(new Gloves(0, 0)));

@@ -7,7 +7,7 @@ import java.util.Map;
 import javax.swing.*;
 
 import model.Game;
-import model.gameobject.Player;
+import model.Player;
 import model.gameobject.items.Item;
 import ui.actionlisteners.ItemButtonClickListener;
 

@@ -13,7 +13,7 @@ import model.gameobject.items.Gloves;
 import model.gameobject.items.Sword;
 
 // Top level management: Initializes game, initialize panels at appropriate positions and visibilities, add keylistener, start timer
-public class Spelunker extends JFrame {
+public class Burrower extends JFrame {
     
     private Game game;
     private Map map;
@@ -28,8 +28,8 @@ public class Spelunker extends JFrame {
     // https://docs.oracle.com/javase/8/docs/api/java/awt/Window.html#setVisible-boolean-
     // https://docs.oracle.com/javase/8/docs/api/java/awt/BorderLayout.html
     @SuppressWarnings("methodlength")
-    public Spelunker(Game g) {
-        super("Spelunker");
+    public Burrower(Game g) {
+        super("Burrower");
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setUndecorated(false);

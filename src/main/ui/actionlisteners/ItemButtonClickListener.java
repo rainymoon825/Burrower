@@ -8,7 +8,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 
-import model.gameobject.Player;
+import model.Player;
 import model.gameobject.items.Item;
 
 

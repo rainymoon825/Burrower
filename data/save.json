@@ -9,10 +9,12 @@
     "items": [],
     "isBeatTutorial": false,
     "mapY": 100,
-    "player": {
+    "playerObject": {
         "posX": 40,
-        "posY": 20,
-        "attack": 25,
+        "posY": 20
+    },
+    "player": {
+"attack": 25,
         "health": 10,
         "isThrowStraight": true,
         "numBomb": 2,

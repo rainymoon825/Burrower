@@ -1,4 +1,4 @@
-package model.gameobject;
+package model;
 
 import java.util.ArrayList;
 
@@ -7,19 +7,13 @@ import javax.swing.ImageIcon;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import model.Event;
-import model.EventLog;
-import model.Game;
-import model.PickAxe;
+import model.gameobject.PlayerObject;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Item;
 import model.gameobject.items.Sword;
 import persistence.Writable;
 
-// The player class includes every function relating to the player, which includes:
-// helath, number of bombs, attack stat, list of items, whether the palyer has the glove item, 
-// player movement, taking damage/healing, and picking up items
-public class Player extends GameObject implements Writable {
+public class Player implements Writable {
 
     private int health;
     private int numBomb;
@@ -27,40 +21,31 @@ public class Player extends GameObject implements Writable {
     private ArrayList<Item> items;
     private boolean isThrowStraight;
     private PickAxe pickaxe;
-    private int jumpCount;
-    private Game game;
-    // REQUIRES: x and y are within bounds of the map
-    // EFFECTS: Create player at position (x,y), with 10 health, 
-    // zero bombs, no items, and a empty list of achievements
 
-    public Player(int x, int y) {
-        posX = x;
-        posY = y;
+    private PlayerObject playerObj;
+
+    public Player(PlayerObject playerObj) {
         health = 10;
         numBomb = 2;
         attack = 10;
         items = new ArrayList<>();
         isThrowStraight = false;
         pickaxe = new PickAxe();
-        image = new ImageIcon("images/player.png");
-        jumpCount = 0;
+
+        this.playerObj = playerObj;
     }
-    
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("posX", posX);
-        json.put("posY", posY);
         json.put("health", health);
         json.put("numBomb", numBomb);
         json.put("attack", attack);
         json.put("items", new JSONArray(items));
         json.put("isThrowStraight", isThrowStraight);
-        json.put("game", game);
         return json;
     }
 
-    
     public void addItem(Item item) {
         if (!this.containsItem(item)){
             items.add(item);
@@ -96,14 +81,6 @@ public class Player extends GameObject implements Writable {
         return attack;
     }
 
-    public void setGame(Game game) {
-        this.game = game;
-    }
-
-    public Game getGame() {
-        return game;
-    }
-
     public ArrayList<Item> getItems() {
         return items;
     }
@@ -116,8 +93,8 @@ public class Player extends GameObject implements Writable {
         return pickaxe;
     }
 
-    public int getJumpCount() {
-        return jumpCount;
+    public PlayerObject getPlayerObject() {
+        return playerObj;
     }
 
     // MODIFIES: This
@@ -164,18 +141,7 @@ public class Player extends GameObject implements Writable {
         }
     }
 
-    // MODIFIES: This
-    // EFFECTS: Decrease player's y position by jumpheight
-    public void jump(int jumpHeight) {
-        posY -= jumpHeight;
-        jumpCount += 1;
-    }
-
-    // MODIFIES: This
-    // EFFECTS: Move player's x position by moveDistance
-    public void run(int moveDistance) {
-        posX += moveDistance;
-    }
+    
 
     // REQUIRES: health > 0
     // MODIFIES: This
@@ -208,7 +174,7 @@ public class Player extends GameObject implements Writable {
     // Only able to when x,y distance are both less than 100 from item.
     // Adds item to list of player's items
     public boolean obtainItem(Item item) {
-        if (Math.abs(posX - item.getPosX()) < 50 && Math.abs(posY - item.getPosY()) < 50 && !containsItem(item)) {
+        if (Math.abs(playerObj.getPosX() - item.getPosX()) < 50 && Math.abs(playerObj.getPosY() - item.getPosY()) < 50 && !containsItem(item)) {
 
             this.addItem(item);
             return true;

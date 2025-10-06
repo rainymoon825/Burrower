@@ -10,7 +10,6 @@ import org.json.JSONObject;
 import model.achievements.Achievement;
 import model.achievements.BeatTutorial;
 import model.achievements.JumpOnce;
-import model.gameobject.Player;
 import model.gameobject.items.Item;
 import persistence.Writable;
 
@@ -162,7 +161,7 @@ public class Game implements Writable {
     // MODIFIES: This
     // EFFECTS: add jumpOnce achievement to list of achievements
     public void isJumpOnceAchievement() {
-        if (player.getJumpCount() >= 1 && !containsAchievement(jumpOnce)) {
+        if (player.getPlayerObject().getJumpCount() >= 1 && !containsAchievement(jumpOnce)) {
             this.addAchievement(jumpOnce);
         }
     }

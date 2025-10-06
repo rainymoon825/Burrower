@@ -1,27 +1,21 @@
 package model;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.gameobject.Player;
+import model.gameobject.PlayerObject;
 import model.gameobject.items.Gloves;
 import model.gameobject.items.Sword;
 
 public class TestPlayer {
-    
+
 
     Player testPlayer;
     Game testGame;
-    
-    @BeforeEach
-    void runBefore() {
-        testGame = new Game(testPlayer);
-        testPlayer = new Player(0, 50);
-    }
+
 
     @Test
     void testObtainBombBoxAndThrowBomb() {
@@ -66,22 +60,6 @@ public class TestPlayer {
         testPlayer.getItems().add(new Sword(0,0));
         testPlayer.haveSword();
         assertEquals(25, testPlayer.getAttack());
-    }
-
-    @Test
-    void testJump() {
-        assertEquals(50, testPlayer.getPosY());
-        testPlayer.jump(5);
-        assertEquals(45, testPlayer.getPosY());
-        testPlayer.jump(10);
-        assertEquals(35, testPlayer.getPosY());
-    }
-
-    @Test
-    void testRun() {
-        assertEquals(0, testPlayer.getPosX());
-        testPlayer.run(10);
-        assertEquals(10, testPlayer.getPosX());
     }
 
     @Test

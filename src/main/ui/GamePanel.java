@@ -11,8 +11,9 @@ import javax.swing.*;
 
 import model.Game;
 import model.Map;
+import model.Player;
 import model.gameobject.GameObject;
-import model.gameobject.Player;
+import model.gameobject.PlayerObject;
 import model.gameobject.items.Item;
 
 
@@ -87,7 +88,7 @@ public class GamePanel extends JPanel {
 	// effects:  draws player onto g
     private void drawPlayer(Graphics g) {
 
-        drawGameObject(player, 100, 100, g);
+        drawGameObject(player.getPlayerObject(), 100, 100, g);
     }
 
     // https://github.students.cs.ubc.ca/CPSC210/B02-SpaceInvadersBase
